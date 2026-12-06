@@ -670,8 +670,8 @@ DISCORD_ICON_SVG = (
 def render_home_page(output_dir: Path) -> str:
     screenshots = [
         ("images/site/boat.jpg", "A round in progress on a boat, watched in spectator Free Look."),
-        ("images/site/traitor_room.jpg", "A traitor's view of a room full of bodies."),
-        ("images/site/detective.jpg", "A badly wounded detective under fire beside a body."),
+        ("images/site/traitor_room.jpg", "A traitor's view of a bedroom full of bodies."),
+        ("images/site/detective.jpg", "A detective's visualizer replaying a rooftop sniper kill."),
         ("images/site/round_report.jpg", "The round report after the traitors win."),
     ]
     shot_cards: List[str] = []
