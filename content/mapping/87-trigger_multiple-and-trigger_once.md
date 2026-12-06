@@ -1,10 +1,10 @@
 # trigger_multiple and trigger_once
 
-The stock touch triggers. With the Pushables spawnflag a **func_pushable** or **prop_physics** fires them too, and with the new Corpses spawnflag (8) a corpse. An object carried with the Magneto Wrench fires them while it is carried into the trigger, and so does one dropped into it. With the Items spawnflag (64) a dropped weapon or ammo does, but not one a player holds. TTT adds a filter for which object that is, a way to use the object up, and Source style touch outputs.
+The stock touch triggers. With the Pushables spawnflag a **func_pushable** fires them too, and with the new Corpses spawnflag (8) a corpse. An object carried with the Magneto Wrench fires them while it is carried into the trigger, and so does one dropped into it. With the Items spawnflag (64) a dropped weapon or ammo does, but not one a player holds. TTT adds a filter for which object that is, a way to use the object up, and Source style touch outputs.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| **Activator Name Filter** (activator_name) | - | If set, only an activator whose name matches fires the trigger, so with the Pushables flag only that **func_pushable** or **prop_physics**. Not case sensitive. End with * to match every name starting with the text before it (box_*). Players have no name, so they never match. |
+| **Activator Name Filter** (activator_name) | - | If set, only an activator whose name matches fires the trigger, so with the Pushables flag only that **func_pushable**. Not case sensitive. End with * to match every name starting with the text before it (box_*). Players have no name, so they never match. |
 | **Kill target** (killtarget) | - | Removes the entities with this name when the trigger fires. **!activator** removes the object that fired it (never a player). A map entity removed this way comes back at the next round. The same works on every entity with a Kill target, like **trigger_relay**. |
 | **On Start Touch** (OnStartTouch) | - | Fired for each player or object that comes in, with it as the activator. Setting any of the three touch keys makes the trigger fire them in place of Target, and the Delay before reset no longer applies. |
 | **On End Touch** (OnEndTouch) | - | Fired for each player or object that leaves (or dies, or is removed), with it as the activator. One that has not touched the trigger for a quarter of a second has left. |

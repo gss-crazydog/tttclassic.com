@@ -20,4 +20,4 @@ A brush entity that counts players inside/outside its volume when triggered, fir
 
 | Value | Default | Description |
 | --- | --- | --- |
-| 1 | Off | Count Objects. The In Count also counts the objects in the zone (func_pushables, prop_physics, corpses and dropped weapons), all but the activator. With a **game_counter** (Limit Value 0, Comparison Less Or Equal) as the In Count, a slot that a dropped box fills can check it is otherwise empty before the box is used up. |
+| 1 | Off | Count Objects. The In Count also counts the objects in the zone (func_pushables, corpses and dropped weapons), all but the activator. With a **game_counter** (Limit Value 0, Comparison Less Or Equal) as the In Count, a slot that a dropped box fills can check it is otherwise empty before the box is used up. |

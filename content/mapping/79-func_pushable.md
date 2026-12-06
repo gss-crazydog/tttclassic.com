@@ -11,8 +11,6 @@ A pushable physics object. Attach an Origin Brush to make it attachable to/carry
 
 | Value | Default | Description |
 | --- | --- | --- |
-| **16** (Physics) | Off | Moved by the physics engine like a **prop_physics**: shoved by players, shots and blasts, carried with the Magneto Wrench into walls instead of through them, stopped by func_object_clip, and firing triggers with the Pushables flag. Its shape is the convex hull of its brushes. A player pushing or pulling it does not tip it over unless Physics: can tip over is set, but it still falls over an edge or when shot. It does not float, Buoyancy has no effect. |
-| **32** (Physics: can tip over) | Off | With Physics, a player pushing or pulling it may also tip it over, instead of it only sliding and turning around the vertical. |
 | **512** (Unbreakable during prep) | Off | Only matters when the Breakable (128) flag is set. The pushable takes no damage and cannot be set on fire during the preparation phase. Works the same as on **func_breakable**. |
 | **8388608** (Require Line of Sight) | Off | Requires the player to have a clear line of sight to +use this entity. Off by default, so this entity can normally be +used through walls or other blocking geometry. |
 

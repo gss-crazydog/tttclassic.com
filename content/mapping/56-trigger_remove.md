@@ -14,15 +14,15 @@ A trigger entity that instantly removes specific entities that touch it. This is
 **Note**:
 This trigger **does not** remove living players. Removal is instant upon touch.
 
-**Breaking pushables**: With the Pushables flag it breaks the **func_pushable**s that reach it instead, into gibs of their material, even ones that are not breakable, and leaves corpses, weapons and ammo alone. A broken one is back at the next round, or after 30 seconds during waiting for players. One being carried with the Magneto Wrench is dropped first. A **prop_physics** that reaches it is taken away until the next round.
+**Breaking pushables**: With the Pushables flag it breaks the **func_pushable**s that reach it instead, into gibs of their material, even ones that are not breakable, and leaves corpses, weapons and ammo alone. A broken one is back at the next round, or after 30 seconds during waiting for players. One being carried with the Magneto Wrench is dropped first.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| **Pushable Name Filter** (activator_name) | - | Only with the Pushables flag. Only **func_pushable**s and **prop_physics** whose name matches are taken. Not case sensitive. End with * to match every name starting with the text before it (crate*). |
+| **Pushable Name Filter** (activator_name) | - | Only with the Pushables flag. Only **func_pushable**s whose name matches are taken. Not case sensitive. End with * to match every name starting with the text before it (crate*). |
 
 **Spawnflags**:
 
 | Value | Default | Description |
 | --- | --- | --- |
-| 4 | Off | Pushables (break them). Breaks func_pushables and takes prop_physics away until the next round, instead of removing corpses, weapons and ammo. |
+| 4 | Off | Pushables (break them). Breaks func_pushables instead of removing corpses, weapons and ammo. |
 | 16 | Off | Start Off. A named trigger_remove is switched on and off when triggered. |
