@@ -10,6 +10,7 @@ Zero external dependencies (Python 3.9+ stdlib only).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -83,6 +84,14 @@ def slugify(text: str) -> str:
 def natural_file_key(path: Path) -> Tuple[int, str]:
     m = re.match(r"^(\d+)-", path.name)
     return (int(m.group(1)) if m else 999999, path.name.lower())
+
+
+def cache_bust(output_dir: Path, rel_path: str) -> str:
+    disk = output_dir / rel_path
+    if not disk.exists():
+        return rel_path
+    digest = hashlib.sha256(disk.read_bytes()).hexdigest()[:8]
+    return f"{rel_path}?v={digest}"
 
 
 def image_size(path: Path) -> Optional[Tuple[int, int]]:
@@ -684,10 +693,11 @@ def render_home_page(output_dir: Path) -> str:
     for src, cap in screenshots:
         size = image_size(output_dir / src)
         dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        busted = cache_bust(output_dir, src)
         shot_cards.append(
             f'<figure class="shot-card">'
-            f'<a class="figure-zoom" href="{src}" aria-label="Show full size">'
-            f'<img src="{src}" alt="{html.escape(cap)}"{dims} loading="lazy"></a>'
+            f'<a class="figure-zoom" href="{busted}" aria-label="Show full size">'
+            f'<img src="{busted}" alt="{html.escape(cap)}"{dims} loading="lazy"></a>'
             "</figure>"
         )
 
