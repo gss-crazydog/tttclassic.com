@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entity Menu System - TTT Classic</title>
+  <meta name="description" content="Place, modify, and remove map entities in-game without recompiling, plus the maps/&lt;map&gt;_ttt.vdf format.">
+  <link rel="icon" href="assets/icon_ttt.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-guide" data-guide="entity_menu">
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="vgui-button sidebar-toggle" id="sidebarToggle" aria-label="Show sections" aria-expanded="false">Sections</button>
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="22" height="22">
+        <span class="brand-name">TTT Classic</span>
+        <span class="brand-sub">Guides</span>
+      </a>
+      <nav class="header-links" aria-label="Site navigation">
+        <a href="index.html">Home</a>
+        <a href="guides.html" class="is-active">Guides</a>
+        <a href="https://steamcommunity.com/app/4570530/workshop/" target="_blank" rel="noopener">Workshop</a>
+        <a href="https://discord.gg/MV4PawNZDn" target="_blank" rel="noopener">Discord</a>
+        <a href="https://store.steampowered.com/app/4570530/" target="_blank" rel="noopener">Steam</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="guide-layout">
+    <aside class="sidebar vgui-frame" id="sidebar" aria-label="Sections of this guide">
+      <div class="frame-title"><img class="ttt-icon" src="assets/icon_ttt.png" alt="" width="16" height="16"><span>Sections</span></div>
+      <div class="sidebar-filter">
+        <input type="search" id="tocFilter" class="vgui-input" placeholder="Filter sections" aria-label="Filter sections">
+      </div>
+      <ol class="toc-list" id="tocList">
+        <li class="toc-item" data-toc-text="overview"><a class="toc-link" href="#overview" data-section-id="overview"><span class="toc-label">Overview</span></a></li><li class="toc-item" data-toc-text="accessing the menu"><a class="toc-link" href="#accessing-the-menu" data-section-id="accessing-the-menu"><span class="toc-label">Accessing the Menu</span></a></li><li class="toc-item" data-toc-text="the main menu"><a class="toc-link" href="#the-main-menu" data-section-id="the-main-menu"><span class="toc-label">The Main Menu</span></a></li><li class="toc-item" data-toc-text="adding entities"><a class="toc-link" href="#adding-entities" data-section-id="adding-entities"><span class="toc-label">Adding Entities</span></a></li><li class="toc-item" data-toc-text="map settings"><a class="toc-link" href="#map-settings" data-section-id="map-settings"><span class="toc-label">Map Settings</span></a></li><li class="toc-item" data-toc-text="the modify hub"><a class="toc-link" href="#the-modify-hub" data-section-id="the-modify-hub"><span class="toc-label">The Modify Hub</span></a></li><li class="toc-item" data-toc-text="the advanced editor panel"><a class="toc-link" href="#the-advanced-editor-panel" data-section-id="the-advanced-editor-panel"><span class="toc-label">The Advanced Editor Panel</span></a></li><li class="toc-item" data-toc-text="entity file format"><a class="toc-link" href="#entity-file-format" data-section-id="entity-file-format"><span class="toc-label">Entity File Format</span></a></li><li class="toc-item" data-toc-text="creating new map entities"><a class="toc-link" href="#creating-new-map-entities" data-section-id="creating-new-map-entities"><span class="toc-label">Creating New Map Entities</span></a></li><li class="toc-item" data-toc-text="modifying existing map entities"><a class="toc-link" href="#modifying-existing-map-entities" data-section-id="modifying-existing-map-entities"><span class="toc-label">Modifying Existing Map Entities</span></a></li><li class="toc-item" data-toc-text="removing existing map entities"><a class="toc-link" href="#removing-existing-map-entities" data-section-id="removing-existing-map-entities"><span class="toc-label">Removing Existing Map Entities</span></a></li>
+      </ol>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="guide-main vgui-frame">
+      <div class="frame-title"><img class="ttt-icon" src="assets/icon_ttt.png" alt="" width="16" height="16"><h1>Entity Menu System</h1></div>
+      <nav class="sheet-tabs" aria-label="Guides">
+          <a class="sheet-tab" href="commands.html">Settings &amp; Commands</a>
+          <a class="sheet-tab" href="mapping.html">Mapping</a>
+          <a class="sheet-tab is-active" href="entity_menu.html" aria-current="page">Entity Menu</a>
+          <a class="sheet-tab" href="workshop.html">Workshop</a>
+          <a class="sheet-tab" href="player_models.html">Player Models &amp; Skins</a>
+      </nav>
+      <div class="sheet-page">
+        <div class="guide-intro">
+          <p class="guide-lead">Place, modify, and remove map entities in-game without recompiling, plus the maps/&lt;map&gt;_ttt.vdf format.</p>
+          <div class="guide-toolbar">
+            <input type="search" id="pageSearch" class="vgui-input page-search-input" placeholder="Search this guide (press /)" aria-label="Search this guide">
+            <span class="page-search-status" id="pageSearchStatus" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <article class="guide-content" id="guideContent">
+        <section class="guide-section" id="overview" data-section-title="Overview">
+  <h2 class="section-title">Overview<a class="anchor-link" href="#overview" aria-label="Link to Overview">#</a></h2>
+  <div class="section-body">
+<p>The Entity Menu System is an in-game tool that lets the server host add, manage, and configure game entities on any map without needing to decompile or recompile the map itself. This allows for fine-tuning player spawns, item placement, and map-specific rules on the fly.</p>
+<p>The system has two parts that work together:</p>
+<ul class="guide-list"><li>An in-game <strong>quick menu</strong> (opened with <strong>ttt_ent_menu</strong>) for placing new entities and doing simple edits without leaving the game.</li><li>An <strong>Advanced Editor</strong> panel, reached from the quick menu, for detailed editing: keyvalues, spawnflags, and custom bounding boxes.</li></ul>
+<p>All changes are saved to a map-specific configuration file: <strong>maps/&lt;mapname&gt;_ttt.vdf</strong>. This file can also be created and edited by hand instead of using the menu. See the Entity File Format section onward for its layout.</p>
+<p><em>The in-game menu is only accessible to the host on a listen server. It is not available on dedicated servers or for regular clients. Hand-editing the .vdf file has no such restriction: it's loaded the same way on a dedicated server, so it's the only way to configure entities there.</em></p>
+  </div>
+</section><section class="guide-section" id="accessing-the-menu" data-section-title="Accessing the Menu">
+  <h2 class="section-title">Accessing the Menu<a class="anchor-link" href="#accessing-the-menu" aria-label="Link to Accessing the Menu">#</a></h2>
+  <div class="section-body">
+<p>The menu is opened with a single console command:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>ttt_ent_menu</code></pre></div>
+<p>This opens the root "Entity Editor" menu. From there, select an item by pressing its number key (the same number keys used for weapon selection). Press <strong>0</strong> to go back a page, or to close the menu entirely from the root page. Everything else, including the Advanced Editor panel and the Modify hub described later in this guide, is reached by navigating into the quick menu itself.</p>
+  </div>
+</section><section class="guide-section" id="the-main-menu" data-section-title="The Main Menu">
+  <h2 class="section-title">The Main Menu<a class="anchor-link" href="#the-main-menu" aria-label="Link to The Main Menu">#</a></h2>
+  <div class="section-body">
+<p>The main menu provides the primary options for managing entities.</p>
+<figure class="guide-figure"><a class="figure-zoom" href="images/entity_menu/quick_menu.png" aria-label="Show full size"><img src="images/entity_menu/quick_menu.png" alt="The Entity Editor menu." width="760" height="370" loading="lazy"></a><figcaption>The Entity Editor menu.</figcaption></figure>
+<ul class="guide-list"><li><strong>Add Entity</strong>: Opens a sub-menu for creating new entities and placing them in the world (see the Adding Entities section).</li><li><strong>Edit/Remove Nearby Entity</strong>: Jumps straight to the detail page (Move To Me, Duplicate, Delete, etc.) for whichever custom-placed entity is closest to the player, within a 128-unit radius.</li><li><strong>List All Placed Entities</strong>: Lists every custom entity placed so far, paginated if there are more than fit on one page. Selecting one opens the same detail page as above.</li><li><strong>Recently Used</strong>: Re-opens the category of the last few entity types placed, so placing several of the same thing in a row doesn't mean re-navigating the Add Entity submenu each time.</li><li><strong>Map Settings</strong>: Configure rules for how custom entities interact with the map's default entities (see the Map Settings section).</li><li><strong>Advanced Editor...</strong>: Opens the Advanced Editor panel (see the Advanced Editor Panel section) for detailed editing of the entities placed through this menu.</li><li><strong>Modify Map Entities</strong>: Opens the Modify hub (see the Modify Hub section) for changing or removing entities that are already part of the compiled map, rather than ones placed by this system.</li><li><strong>Remove All Entities</strong>: Removes all custom entities from the map. This action must be saved to be made permanent.</li><li><strong>Save Entities</strong>: Saves all current entity placements, staged modifications/removals, and map settings to the <strong>maps/&lt;mapname&gt;_ttt.vdf</strong> file.</li></ul>
+  </div>
+</section><section class="guide-section" id="adding-entities" data-section-title="Adding Entities">
+  <h2 class="section-title">Adding Entities<a class="anchor-link" href="#adding-entities" aria-label="Link to Adding Entities">#</a></h2>
+  <div class="section-body">
+<p>When an entity is added, it is placed on the ground directly beneath the player. A colored beam of light, or "marker," will appear to visualize where the entity will spawn when the map loads.</p>
+<figure class="guide-figure"><a class="figure-zoom" href="images/entity_menu/20260623002554_1.jpg" aria-label="Show full size"><img src="images/entity_menu/20260623002554_1.jpg" alt="Placed entities show as colored markers while the Entity Editor menu is open." width="1280" height="380" loading="lazy"></a><figcaption>Placed entities show as colored markers while the Entity Editor menu is open.</figcaption></figure>
+<p>The color of the marker comes from the entity's classname:</p>
+<ul class="guide-list"><li><strong>Yellow</strong>: Player Spawn (<strong>info_player_deathmatch</strong>) or Chicken Spawn (<strong>ttt_chicken_spawn</strong>)</li><li><strong>Red</strong>: a classname with "weapon" in it. That is every weapon, the equipment that is a weapon too (such as <strong>weapon_decoy</strong> and <strong>weapon_health_station</strong>) and <strong>ttt_random_weapon</strong>.</li><li><strong>Green</strong>: a classname with "ammo" in it, including <strong>ttt_random_ammo</strong></li><li><strong>Blue</strong>: any other classname, such as an entity created by name in the Advanced Editor</li></ul>
+<h3 id="adding-entities--add-entity-menu" class="sub-heading sub-heading--1">Add Entity Menu<a class="anchor-link" href="#adding-entities--add-entity-menu" aria-label="Link to Add Entity Menu">#</a></h3>
+<p>This menu categorizes the different types of entities you can create.</p>
+<ul class="guide-list"><li><strong>Spawnpoint</strong>: Places a TTT player spawn marker. The spawn point will face the same direction as the player.</li><li><strong>Item Spawner</strong>: Opens a sub-menu for placing specific weapons, ammo, and equipment.</li><li><strong>Random Weapon</strong>: Places a <strong>ttt_random_weapon</strong> spawner, which will spawn a random weapon at that location each round.</li><li><strong>Random Ammo</strong>: Places a <strong>ttt_random_ammo</strong> spawner, which will spawn a random ammo type at that location each round.</li><li><strong>Chicken Spawn</strong>: Places a <strong>ttt_chicken_spawn</strong> marker, where spectators can spawn as a chicken.</li></ul>
+  </div>
+</section><section class="guide-section" id="map-settings" data-section-title="Map Settings">
+  <h2 class="section-title">Map Settings<a class="anchor-link" href="#map-settings" aria-label="Link to Map Settings">#</a></h2>
+  <div class="section-body">
+<p>This menu allows you to control how the custom entities from your configuration file interact with the entities that are already part of the original map file.</p>
+<ul class="guide-list"><li><strong>Replace Existing Spawns</strong>: If set to (On), the system will remove all default <strong>info_player_deathmatch</strong> entities from the map at startup before spawning the custom ones from your file.</li><li><strong>Replace Existing Weapons</strong>: If set to (On), the system will remove all default weapons and ammo from the map at startup before spawning the custom ones from your file.</li></ul>
+<p><em>For these settings to take effect, they must be saved via the "Save Entities" option and the map must be restarted.</em></p>
+  </div>
+</section><section class="guide-section" id="the-modify-hub" data-section-title="The Modify Hub">
+  <h2 class="section-title">The Modify Hub<a class="anchor-link" href="#the-modify-hub" aria-label="Link to The Modify Hub">#</a></h2>
+  <div class="section-body">
+<p>Entities added through the Adding Entities section are new entities this system creates itself. The Modify hub, opened via <strong>Modify Map Entities</strong> on the main menu, is for the opposite case: changing or deleting an entity that's already baked into the compiled map (a func_door the mapper placed, a stock item, and so on), the same kind of edit the Modifying Existing Map Entities section describes doing by hand in the .vdf file, but staged interactively instead.</p>
+<figure class="guide-figure"><a class="figure-zoom" href="images/entity_menu/modify_hub.png" aria-label="Show full size"><img src="images/entity_menu/modify_hub.png" alt="The Modify Map Entities menu." width="1280" height="360" loading="lazy"></a><figcaption>The Modify Map Entities menu.</figcaption></figure>
+<p>While the Modify hub is open, the non-solid map entities within 512 units are shown in magenta, a box for a brush entity (a trigger, for example) and a beam for a point entity. The one being edited blinks white. The placed-entity markers of the Adding Entities section are hidden there.</p>
+<ul class="guide-list"><li><strong>Get Entity at Crosshair</strong>: Traces along your crosshair and reports the compiled map entity it hits, if any (its classname plus whatever identifies it: targetname, compiled model, or origin). From the result, choose <strong>Modify</strong> (escalates straight to the Advanced Editor's Edit Entity tab, described in the Advanced Editor Panel section, since there's nothing meaningful to stage without keyvalues to type) or <strong>Remove</strong> (asks for confirmation, then stages the removal), or <strong>Check Again</strong> to re-trace.</li><li><strong>Modify Non-Solid Entities</strong>: A crosshair trace can't hit an entity with no solid model (trigger volumes, some point entities). This instead searches for the nearest such entity within 128 units of the player, the same way <strong>Edit/Remove Nearby Entity</strong> does for custom-placed entities. Offers the same Modify/Remove choice, plus <strong>Find Next Nearest</strong> to cycle to the next-closest match if the wrong one was found.</li><li><strong>Modified Entities (N)</strong>: Lists every modification and removal staged so far. Selecting one shows <strong>Edit (Advanced)</strong> (modifications only, since a removal has nothing left to edit) and <strong>Discard</strong>, to drop that staged change entirely.</li><li><strong>Advanced Editor...</strong>: Opens the same Advanced Editor panel as the main menu's item of the same name.</li><li><strong>Edit Worldspawn</strong>: Stages (or reopens, if one's already staged) a modify block against worldspawn itself, the map's own entity. It holds keyvalues like message/skyname/the round-event target fields (see the TTT Classic Mapping guide's worldspawn section for the full list). Worldspawn can't be found via <strong>Get Entity at Crosshair</strong> or <strong>Modify Non-Solid Entities</strong> (a trace hitting static level geometry isn't a meaningful "thing to point at," and there's only ever one worldspawn per map to find), so this is its only entry point. Escalates straight to the Advanced Editor's Edit Entity tab, same as <strong>Get Entity at Crosshair</strong>'s Modify option.</li></ul>
+<p>Staged modifications and removals aren't written to disk until saved: use either <strong>Save Entities</strong> on the main menu or the <strong>Save Changes</strong> button on the Advanced Editor's Select Map Entity tab.</p>
+  </div>
+</section><section class="guide-section" id="the-advanced-editor-panel" data-section-title="The Advanced Editor Panel">
+  <h2 class="section-title">The Advanced Editor Panel<a class="anchor-link" href="#the-advanced-editor-panel" aria-label="Link to The Advanced Editor Panel">#</a></h2>
+  <div class="section-body">
+<p>The Advanced Editor is a full dialog (opened via either menu's <strong>Advanced Editor...</strong> item) for editing beyond what the numbered quick-menu pages can offer: free-text keyvalues, per-classname spawnflags, and custom bounding boxes. It has three tabs.</p>
+<h3 id="the-advanced-editor-panel--select-entity" class="sub-heading sub-heading--1">Select Entity<a class="anchor-link" href="#the-advanced-editor-panel--select-entity" aria-label="Link to Select Entity">#</a></h3>
+<figure class="guide-figure"><a class="figure-zoom" href="images/entity_menu/select_entity.png" aria-label="Show full size"><img src="images/entity_menu/select_entity.png" alt="Select Entity, with a placed ttt_random_weapon selected." width="635" height="635" loading="lazy"></a><figcaption>Select Entity, with a placed ttt_random_weapon selected.</figcaption></figure>
+<p>Lists the custom entities placed via the Adding Entities section (the same list "List All Placed Entities" shows), with columns for its number, classname, and targetname. Targetname is read from its own keyvalues and is blank if it doesn't have one. A <strong>Create New Entity</strong> section lets you type or pick a classname (the field autocompletes against every classname ttt.fgd knows about, plus ttt_clip) and click <strong>Create</strong> to add it at the player's position. ttt_clip is deliberately left out of the FGD itself (see the Creating New Map Entities section), since it's meant for this menu, not a map editor. Selecting an existing row fills in the <strong>Selected Entity</strong> section (classname, origin, and angles) and enables <strong>Delete</strong>, <strong>Duplicate</strong>, <strong>Move To Me</strong>, <strong>Teleport To</strong> (replaces the old ttt_ent_tp command), and <strong>Save Changes</strong>.</p>
+<p>Any nearby placed entity with a custom bounding box set (see <strong>Bounding Box</strong> below) also draws as a wireframe box in-world automatically, up to the 5 closest at a time. No separate toggle is needed.</p>
+<h3 id="the-advanced-editor-panel--select-map-entity" class="sub-heading sub-heading--1">Select Map Entity<a class="anchor-link" href="#the-advanced-editor-panel--select-map-entity" aria-label="Link to Select Map Entity">#</a></h3>
+<figure class="guide-figure"><a class="figure-zoom" href="images/entity_menu/select_map_entity.png" aria-label="Show full size"><img src="images/entity_menu/select_map_entity.png" alt="Select Map Entity lists the compiled entities of the map." width="635" height="635" loading="lazy"></a><figcaption>Select Map Entity lists the compiled entities of the map.</figcaption></figure>
+<p>Lists every modification and removal staged from the Modify Hub first, with columns for its number, classname, targetname, model, origin, and whether it's a Modify or a Remove, followed by every <em>other</em> compiled entity in the map (point or brush, solid or not) with nothing staged against it yet, shown with "-" in the Action column - so an entity can be picked straight from this list instead of needing to find it with <strong>Get Entity at Crosshair</strong>/<strong>Modify Non-Solid Entities</strong> first. The targetname column shows the vdf-authored match value if the change was staged with one, otherwise whatever targetname the matched entity actually has baked into the compiled map, if any; for an unstaged entity it's just whatever targetname it has. The model and origin columns show that same change's own match criteria (see the Modifying Existing Map Entities section) when it was staged with one; an origin from a "near" match is prefixed "~" to mark it as a nearest-position match rather than an exact one. Worldspawn itself is left out of the unstaged portion of the list, since it isn't a discrete, pointable entity - use <strong>Edit Worldspawn</strong> for it instead, as described below.</p>
+<p>Selecting a modification (or an unstaged entity, which quietly readies an empty one behind the scenes) enables <strong>Move to Me</strong> and <strong>Teleport To</strong> (if a position is known), and unlocks the Edit Entity tab below for that row; selecting a removal only enables <strong>Teleport To</strong>, since a removal has no fields to edit and nothing to move (it's going away). Merely selecting/looking at an unstaged entity doesn't turn it into a real modification, though - it keeps showing "-" in the Action column until something's actually changed about it (<strong>Move to Me</strong>, or a keyvalue/spawnflag on the Edit Entity tab), at which point it moves up into the modification list proper. <strong>Reset</strong> and <strong>Remove</strong> are mutually exclusive: <strong>Reset</strong> only enables for a real change (a modification with an actual keyvalue/spawnflag override, or any removal), dropping it entirely; <strong>Remove</strong> only enables for a still-unstaged entity (or one just selected but not yet actually edited), turning "modify this" into "delete this" instead - the same effect as staging a removal via <strong>Get Entity at Crosshair</strong>, but without needing to point at it first. An empty, still-unedited modification (a just-selected unstaged entity, or <strong>Edit Worldspawn</strong>/a crosshair-staged Modify before anything's been typed) is also left out of what actually gets written if left that way when saving. <strong>Edit Worldspawn</strong> stages (or reopens) the worldspawn modifier described in the Modify Hub section, regardless of what's selected. <strong>Save Changes</strong> here writes everything (staged changes and placed entities alike) to the .vdf file, the same as <strong>Save Entities</strong> on the main menu.</p>
+<p>A compiled map entity whose classname TTT Classic's server doesn't have (for example one from a map made for another mod) never spawns, so nothing staged against it could take effect. Such a row shows <strong>Unsupported</strong> in the Action column instead of "-", can't be selected for editing, and is skipped by <strong>Modify Non-Solid Entities</strong>.</p>
+<h3 id="the-advanced-editor-panel--edit-entity" class="sub-heading sub-heading--1">Edit Entity<a class="anchor-link" href="#the-advanced-editor-panel--edit-entity" aria-label="Link to Edit Entity">#</a></h3>
+<figure class="guide-figure"><a class="figure-zoom" href="images/entity_menu/edit_entity_tab.png" aria-label="Show full size"><img src="images/entity_menu/edit_entity_tab.png" alt="Edit Entity for a func_door of the map." width="635" height="635" loading="lazy"></a><figcaption>Edit Entity for a func_door of the map.</figcaption></figure>
+<p>The shared detail editor for whichever row is selected on either tab above (double-clicking a row jumps here directly). The selected entity or modification's name is shown at the top. From here you can edit:</p>
+<ul class="guide-list"><li><strong>Spawnflags</strong>: Checkboxes for every spawnflag ttt.fgd declares for the entity's classname. Only the flags that classname actually supports are shown. A classname ttt.fgd has no entry for at all shows all 32 bits as raw "Spawnflag N" boxes instead.</li><li><strong>Keyvalues</strong>: A list of key/value rows. The key field autocompletes against every keyvalue ttt.fgd declares for the classname, but any key can still be typed by hand. For a modification, targetname, origin and (for a point entity) model are ordinary rows pre-filled with the compiled map's value, so they can be overridden like any other keyvalue. A brush entity's model (*12) is left out, it is the entity's geometry. <strong>Add Keyvalue</strong> appends a blank row; the <strong>X</strong> button on a row deletes it.</li><li><strong>Bounding Box</strong>: For brush-style entities, check <strong>Use Custom Bounding Box</strong> to set explicit Mins/Maxs offsets (see the Creating New Map Entities section for what these mean).</li></ul>
+<p><strong>Save Changes</strong> here commits everything on the tab (spawnflags, keyvalues, and bounding box), the same as the other two tabs' Save Changes buttons.</p>
+  </div>
+</section><section class="guide-section" id="entity-file-format" data-section-title="Entity File Format">
+  <h2 class="section-title">Entity File Format<a class="anchor-link" href="#entity-file-format" aria-label="Link to Entity File Format">#</a></h2>
+  <div class="section-body">
+<p>The system stores all entity and setting data in a map-specific file, located at <strong>maps/&lt;mapname&gt;_ttt.vdf</strong>. While it is recommended to use the in-game menu, this file can be manually edited.</p>
+<p>The file uses Valve's VDF (KeyValues) format:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>"ttt_entities"
+{
+    "version"    "2"
+
+    "settings"
+    {
+        "replacespawns"    "1"
+    }
+
+    "entity"
+    {
+        "classname"     "info_player_deathmatch"
+        "origin"        "0 0 0"
+        "angles"        "0 0 0"
+    }
+
+    "entity"
+    {
+        "classname"     "ttt_traitor_button"
+        "origin"        "128 64 0"
+        "angles"        "0 90 0"
+        "spawnflags"    "1025"
+        "target"        "door1"
+        "delay"         "5"
+        "description"   "Open Door"
+    }
+
+    "entity"
+    {
+        "classname"     "trigger_hurt"
+        "origin"        "256 128 0"
+        "mins"          "-64 -64 -64"
+        "maxs"          "64 64 64"
+        "damage"        "10"
+    }
+}</code></pre></div>
+<ul class="guide-list"><li><strong>settings</strong>: Holds the Map Settings toggles described in the Map Settings section, as key-value pairs.</li><li><strong>entity</strong>: One block per placed entity. classname is required; origin, angles, and spawnflags are all optional and default to zero if omitted. Any other key in the block is passed straight through as one of the entity's keyvalues when it's spawned. See the Creating New Map Entities section for a full walkthrough.</li><li><strong>modify</strong>: One block per change applied to an entity that's already part of the map. See the Modifying Existing Map Entities section. These can be hand-written, or produced by staging a modification in the Modify Hub and saving.</li><li><strong>remove</strong>: One block per entity that's already part of the map but should be deleted instead. See the Removing Existing Map Entities section. Like modify blocks, these can also be produced by the Modify Hub.</li></ul>
+<p><em>Map configs saved in the older plain-text format (maps/&lt;mapname&gt;_ttt.txt) are still read automatically if no .vdf file exists for the map yet. Saving from the menu converts the config to the new .vdf format and removes the old .txt file. Older configs (of either format) may also use "ttt_playerspawn" instead of "info_player_deathmatch" for a spawn point's classname. This is still read correctly, but is no longer written by the menu.</em></p>
+  </div>
+</section><section class="guide-section" id="creating-new-map-entities" data-section-title="Creating New Map Entities">
+  <h2 class="section-title">Creating New Map Entities<a class="anchor-link" href="#creating-new-map-entities" aria-label="Link to Creating New Map Entities">#</a></h2>
+  <div class="section-body">
+<p>The second <strong>entity</strong> block in the example in the Entity File Format section above is a <strong>ttt_traitor_button</strong>, one of the entities that aren't part of the "Add Entity" menu's fixed categories (spawnpoints, items, ammo). It's placed and configured entirely by hand: target, delay, and description are passed straight through as its keyvalues, and its spawnflags value of 1025 turns on both the "Require Line of Sight" and "Start Locked" flags at once (see below for how that number is worked out).</p>
+<p>The third entity block in that example is a <strong>trigger_hurt</strong>, a brush entity that normally gets its size from a brush compiled into the map's BSP. Entities created by this system have no BSP geometry of their own, so brush entities normally need an explicit bounding box instead: add mins and maxs keys to the block. Both are offsets from origin, the same convention the engine itself uses for an entity's bounding box, so origin acts as the box's center when mins and maxs are opposite of each other (as in the example, a 128-unit cube centered on 256 128 0). mins/maxs are optional and independent of each other; omitting both leaves the entity to size itself as normal (e.g. a point entity that sets its own hull). The Advanced Editor Panel's "Use Custom Bounding Box" field sets the same two keys interactively.</p>
+<h3 id="creating-new-map-entities--creating-an-invisible-clip-volume" class="sub-heading sub-heading--1">Creating an Invisible Clip Volume<a class="anchor-link" href="#creating-new-map-entities--creating-an-invisible-clip-volume" aria-label="Link to Creating an Invisible Clip Volume">#</a></h3>
+<p><strong>ttt_clip</strong> blocks players, monsters, and projectiles like a solid wall, but has no visible model of its own. It uses the same mins/maxs bounding box convention described above, defaulting to a 32-unit cube (-16 -16 -16 to 16 16 16) if both are omitted. It can be toggled: give it a targetname and Use it from a button or trigger to flip its blocking on and off, and a spawnflags value of 1 ("Start Off") makes it spawn already off until triggered.</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>"entity"
+{
+    "classname"     "ttt_clip"
+    "origin"        "256 128 0"
+    "mins"          "-64 -64 -64"
+    "maxs"          "64 64 64"
+    "targetname"    "clip1"
+    "spawnflags"    "1"
+}</code></pre></div>
+<p>ttt_clip is only available through this file, not through a map editor. A mapper placing real solid geometry in the map is normally the better tool for blocking off an area. It's meant for closing off a spot a compiled map didn't already account for, without needing to decompile and recompile the map.</p>
+<h3 id="creating-new-map-entities--creating-a-visible-brush-copying-an-existing-brush-entity" class="sub-heading sub-heading--1">Creating a Visible Brush (Copying an Existing Brush Entity)<a class="anchor-link" href="#creating-new-map-entities--creating-a-visible-brush-copying-an-existing-brush-entity" aria-label="Link to Creating a Visible Brush (Copying an Existing Brush Entity)">#</a></h3>
+<p>GoldSrc can't compile new level geometry at runtime, so there's no way to build brand new brush shapes from this file. There is one exception to the "brush entities need mins/maxs" rule above, though: a model key whose value is the compiled BSP submodel reference of a brush entity already in the map (e.g. <strong>*47</strong>, as opposed to a .mdl studio model path) makes a brush entity render and collide as an exact copy of that entity's brush. No mins/maxs needed, since model gives it real geometry instead of an invisible hull:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>"entity"
+{
+    "classname"     "func_wall"
+    "origin"        "256 128 0"
+    "model"         "*47"
+}</code></pre></div>
+<p>Use <strong>func_wall</strong> for a copy that should stay solid (blocks movement and bullets, same as most brush entities), or <strong>func_illusionary</strong> for a walk-through decorative copy. Origin here works exactly the same as it does for any other entity in this file (see the getpos tip below).</p>
+<p><strong>World geometry can't be copied.</strong> Only brush entities (a func_wall, func_illusionary, func_door, func_breakable, and so on) have a submodel of their own. The map's ordinary geometry, such as its floors, walls and ceilings, is all compiled into the worldspawn model (*0) as one piece, so there is no *N value for an individual wall or floor, and *0 itself isn't supported as a model value. If you need a solid blocker where the map has none, use ttt_clip (see above).</p>
+<p>Finding the right *N value takes a map viewer/decompiler that can list a map's brush entities and their compiled model indices, the same tooling model-based modify/remove blocks (see the Modifying Existing Map Entities section) rely on. There's no in-game way to read it off directly.</p>
+<p><strong>No custom sizing.</strong> The brush's shape is fixed at whatever it was compiled at. Don't add mins/maxs alongside a model key expecting to resize it. Doing so only overrides the entity's invisible collision box, not what's actually drawn, so the two would end up mismatched (solid where nothing is visible, or walkable through part of the visible shape).</p>
+<p><strong>Tip</strong>: To find the origin/angles values for a specific spot when hand-editing this file, stand at that spot in-game and run the <strong>getpos</strong> console command. It prints your current position and view angles, which you can paste directly into these fields.</p>
+<p><strong>Working out a spawnflags value</strong>: spawnflags is a single number that can turn on more than one flag at once. Each flag an entity supports has its own number (always a power of 2, e.g. 1, 2, 4, 1024), and to enable several of them together you add those numbers up. For example, ttt_traitor_button's "Require Line of Sight" flag is 1 and its "Start Locked" flag is 1024, so a spawnflags value of 1025 turns both on at once (1 + 1024), while a value of 1 would turn on only "Require Line of Sight". This is the same value Hammer/JACK writes when you tick spawnflag checkboxes in its entity properties dialog (or the Advanced Editor Panel's own Spawnflags checkboxes, which write the same combined number), so if you're not sure what a combined value should be, ticking the boxes there and reading back the resulting number works too.</p>
+<p>Because any keyvalue can be included, hand-editing this file can create and configure any point entity the server supports. See the TTT Classic Mapping guide for each entity's available keyvalues and spawnflags:</p>
+<a class="link-card link-card--internal" href="mapping.html"><span class="link-card-eyebrow">TTT Classic Guide</span><span class="link-card-title">TTT Classic Mapping</span><span class="link-card-desc">Entity reference, keyvalues, spawnflags, I/O, map-specific files, and conventions for GoldSrc TTT maps.</span></a>
+  </div>
+</section><section class="guide-section" id="modifying-existing-map-entities" data-section-title="Modifying Existing Map Entities">
+  <h2 class="section-title">Modifying Existing Map Entities<a class="anchor-link" href="#modifying-existing-map-entities" aria-label="Link to Modifying Existing Map Entities">#</a></h2>
+  <div class="section-body">
+<p>A <strong>modify</strong> block changes the keyvalues and/or spawnflags of an entity that's already part of the compiled map, rather than creating a new one. classname is always required and is checked first; targetname, origin, model, and near are optional extra filters that narrow the match further:</p>
+<ul class="guide-list"><li><strong>classname</strong> alone: matches every entity of that classname in the map. Rarely what you want on its own, since it applies to all of them, but combines with the filters below.</li><li><strong>classname</strong> + <strong>targetname</strong>: matches every entity of that classname with that targetname. This is the most common form, and the safest one to use since it can't accidentally match an unrelated entity of a different type that happens to share the same targetname.</li><li><strong>classname</strong> + <strong>origin</strong>: matches the entity of that classname whose origin is <strong>exactly</strong> equal to the given origin, with no targetname needed. Useful for entities that don't have a targetname to key off, such as a lone breakable.</li><li><strong>classname</strong> + <strong>model</strong>: matches the entity of that classname whose model keyvalue is <strong>exactly</strong> equal to the given value. Most brush entities (func_door, func_breakable, etc.) compile with their origin set to 0 0 0, which makes the origin filter above useless for telling two of them apart. model (the compiled brush model, e.g. *137) is unique per brush entity and works where origin doesn't. Get the exact value from a map viewer/decompiler, the same as an exact origin value.</li><li><strong>classname</strong> + <strong>near</strong>: matches the single entity of that classname whose bounding-box center (not origin) is closest to the given position. Unlike origin, this is a nearby-position search, not an exact match, so the getpos tip in the Creating New Map Entities section works fine here. Stand next to the entity in-game and paste in the reported position. This is usually the easiest way to target a specific brush entity without a map viewer/decompiler. Only the single nearest match is affected, even if several entities of that classname exist in the map.</li><li>Any combination of targetname + origin + model + near together, for the most specific possible match. (origin and near are rarely combined, since near already exists to work around origin being unreliable for brush entities.)</li></ul>
+<p>Unlike near, a modify block's origin and model matches are <strong>exact</strong>, so the getpos tip in the Creating New Map Entities section isn't precise enough for origin (it reports where the player is standing, not the entity's actual compiled origin). Get the exact origin/model value from a map viewer/decompiler, or from the original .map source if you have it, and paste it in verbatim. Staging a modification through the Modify Hub's "Get Entity at Crosshair" or "Modify Non-Solid Entities" sidesteps all of this: the game already knows the exact match criteria for whatever it found, so the resulting block is written correctly without needing a map viewer at all.</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>    "modify"
+    {
+        "classname"     "func_door"
+        "targetname"    "door1"
+        "health"        "9999"
+    }
+
+    "modify"
+    {
+        "classname"     "func_breakable"
+        "origin"        "256 128 0"
+        "spawnflags"    "8"
+        "health"        "500"
+    }
+
+    "modify"
+    {
+        "classname"     "func_door"
+        "model"         "*64"
+        "+targetname"   "foo_door_1"
+    }
+
+    "modify"
+    {
+        "classname"     "func_breakable"
+        "near"          "260 130 0"
+        "health"        "500"
+    }</code></pre></div>
+<p>The first block above sets health to 9999 on every func_door in the map targetnamed door1. The second sets spawnflags to 8 and health to 500 on the func_breakable whose origin is exactly 256 128 0, the same way a spawnflags value is worked out in the Creating New Map Entities section. The third gives a targetname of foo_door_1 to the func_door whose compiled model is *64 (see below for why targetname needs a + prefix here). The fourth sets health to 500 on whichever func_breakable is nearest to 260 130 0, without needing its exact compiled origin.</p>
+<h4 id="modifying-existing-map-entities--setting-a-keyvalue-whose-name-is-also-a-filter-key-targetname" class="sub-heading sub-heading--2">Setting a keyvalue whose name is also a filter key (+targetname)<a class="anchor-link" href="#modifying-existing-map-entities--setting-a-keyvalue-whose-name-is-also-a-filter-key-targetname" aria-label="Link to Setting a keyvalue whose name is also a filter key (+targetname)">#</a></h4>
+<p>targetname, classname, origin, model, and near are reserved as filter keys in a modify block, so they can't normally be used to set that keyvalue on the matched entity. A plain targetname key is always read as "match entities with this targetname," never as "set this targetname." This is a problem for an entity that has no targetname yet to filter on (a model- or near-matched brush entity, for example) if what you actually want is to <em>give</em> it one so it can be triggered by other entities.</p>
+<p>Prefix the key with + to set it as a literal keyvalue instead of using it as a filter, as in the +targetname example above. This works for any of the five reserved names, though +targetname is by far the most common use. It's the only way to add a targetname to an entity that doesn't already have one.</p>
+  </div>
+</section><section class="guide-section" id="removing-existing-map-entities" data-section-title="Removing Existing Map Entities">
+  <h2 class="section-title">Removing Existing Map Entities<a class="anchor-link" href="#removing-existing-map-entities" aria-label="Link to Removing Existing Map Entities">#</a></h2>
+  <div class="section-body">
+<p>A <strong>remove</strong> block deletes an entity that's already part of the compiled map instead of changing it. It uses the exact same classname/targetname/origin/model/near matching rules as a modify block in the Modifying Existing Map Entities section above (classname required and checked first; targetname/origin/model/near optionally narrow the match further, near matches only the single nearest entity), and the same exact-origin/exact-model caveat applies. remove blocks have no keyvalues to set, so the + prefix escape from the Modifying Existing Map Entities section doesn't apply here.</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>    "remove"
+    {
+        "classname"     "weapon_shotgun"
+        "targetname"    "extra_shotgun"
+    }
+
+    "remove"
+    {
+        "classname"     "func_breakable"
+        "origin"        "256 128 0"
+    }
+
+    "remove"
+    {
+        "classname"     "func_breakable"
+        "near"          "260 130 0"
+    }</code></pre></div>
+<p>The first block above deletes the weapon_shotgun in the map targetnamed extra_shotgun. The second deletes the func_breakable whose origin is exactly 256 128 0. The third deletes whichever func_breakable is nearest to 260 130 0, without needing its exact compiled origin. A removed entity never spawns at all, the same as if it had been deleted from the map's source file and recompiled, except for a near match, which (like a near modify block) is only resolved once every entity in the map has finished spawning, so the entity briefly exists before being removed.</p>
+  </div>
+</section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>TTT Classic by Crazydog</span>
+    <a href="index.html">Home</a>
+    <a href="guides.html">Guides</a>
+    <a href="https://store.steampowered.com/app/4570530/" target="_blank" rel="noopener">Steam</a>
+    <a href="https://steamcommunity.com/app/4570530/workshop/" target="_blank" rel="noopener">Workshop</a>
+    <a href="https://discord.gg/MV4PawNZDn" target="_blank" rel="noopener">Discord</a>
+  </footer>
+
+  <button type="button" class="vgui-button back-to-top" id="backToTop" aria-label="Back to top">Top</button>
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

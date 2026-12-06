@@ -1,0 +1,56 @@
+# Server CVars: Karma System
+
+*Karma tracks a player's team-damage history. Players who frequently damage or kill teammates accumulate lower karma, which reduces the damage they deal to everyone. This discourages griefing without outright banning players immediately.*
+
+---
+
+## Damage Reduction
+
+*At the start of each round, a player's karma determines their damage factor. Players at or above 1000 karma deal full damage. Below 1000, damage is reduced:*
+
+1. **Strict mode** (**ttt_karma_strict** 1): drops steeply at low karma. At karma 800 ≈ 78% damage, karma 600 ≈ 40%, karma 450 ≈ 10% minimum.
+2. **Non-strict mode** (**ttt_karma_strict** 0): a gentler curve. At karma 800 ≈ 90%, karma 600 ≈ 60%, karma 450 ≈ 24%.
+
+*The damage factor is always clamped to the range [0.1, 1.0].*
+
+---
+
+## Penalties & Rewards
+
+*Killing or damaging a teammate costs karma calculated from the victim's own karma. For a kill, the damage value used is **ttt_karma_kill_penalty** (a fixed number, not actual HP dealt). Tripmine and C4 blast damage, and damage from landing on a teammate, do not trigger karma penalties at all. The exception is a tripmine that a player shoots or sets off with a grenade or rocket: its blast counts as that player's damage and is penalized like any other.*
+
+*Fire (from incendiary grenades or C4) is only partially exempt from karma, unlike tripmines/C4 blast damage. When fire ignites, it starts a timer (**ttt_karma_fire_catch_window**) during which any teammate found within the fire's blast footprint is marked "caught". Damage to them stays fully penalized, so throwing fire directly onto or near a teammate still costs karma. A teammate who only enters the fire after the window closes takes fully karma-free damage. For a caught teammate, the penalty then decays linearly to zero over the remainder of the fire's own lifetime (scaled by **ttt_karma_fire_decay_fraction**). A teammate who escapes quickly costs real karma, one who's trapped for the fire's full duration doesn't bleed the thrower's karma indefinitely. A friendly-fire kill via fire is never forgiven by more than **ttt_karma_fire_kill_min_penalty** if the victim was ever caught, even if decay had otherwise fully run its course.*
+
+*If a player damages or kills a teammate who damaged *them* within the last **ttt_karma_revenge_window** seconds, their karma penalty for that event is reduced by **ttt_karma_revenge_reduction** (e.g. 0.5 = half penalty). This softens the karma hit for fighting back against an RDMer instead of just eating the damage.*
+
+*Killing a traitor awards karma as a reward. Dealing damage to a traitor without killing them also rewards a smaller amount based on actual damage dealt.*
+
+---
+
+## CVars
+
+| CVar | Default | Description |
+| --- | --- | --- |
+| **ttt_karma** | 1 | Enable the karma system. When disabled, all players deal full damage regardless of team-kill history. |
+| **ttt_karma_strict** | 1 | Enable strict karma mode. Strict mode uses a steeper penalty curve, so players at lower karma values deal significantly less damage than in non-strict mode. |
+| **ttt_karma_starting** | 1000 | Karma value all new players start with, and the reset value at each map start when **ttt_karma_persist** is off. |
+| **ttt_karma_max** | 1000 | Maximum karma a player can accumulate. Players at or above this value deal full damage. |
+| **ttt_karma_kill_penalty** | 15 | The damage value used when calculating karma loss for killing a teammate. With defaults (ratio = 0.001, victim at max karma 1000): penalty = 1000 × (15 × 0.001) = 15 karma lost per teamkill at full karma. Killing lower-karma victims costs proportionally less. |
+| **ttt_karma_ratio** | 0.001 | Penalty multiplier used in the karma penalty formula for both kills and damage. Increasing this raises karma loss per event. The multiplier is clamped so a single event cannot cost more than the victim's full karma value. |
+| **ttt_karma_round_increment** | 5 | Karma gained at the end of each round simply for participating and not suiciding. |
+| **ttt_karma_clean_bonus** | 30 | Bonus karma awarded at the end of a round if the player caused no unjustified team damage that round. |
+| **ttt_karma_clean_half** | 0.25 | Controls the exponential decay rate for end-of-round karma bonuses when a player's karma is above the starting value. Only relevant when **ttt_karma_max** is set higher than **ttt_karma_starting**. With both at 1000 (the defaults), this value has no effect. |
+| **ttt_karma_traitorkill_bonus** | 40 | The bonus damage value used when calculating karma gain for killing a traitor. Higher values give a larger karma reward per traitor kill. |
+| **ttt_karma_traitordmg_ratio** | 0.0003 | Reward multiplier per damage point dealt to a traitor. Used for both kill rewards and damage rewards. |
+| **ttt_karma_persist** | 0 | Carry karma values over across map changes. When disabled, karma resets to **ttt_karma_starting** at the start of each map. |
+| **ttt_karma_low_autokick** | 1 | Automatically kick players whose karma falls below **ttt_karma_low_amount**. |
+| **ttt_karma_low_amount** | 450 | Karma threshold below which a player is kicked or banned. |
+| **ttt_karma_low_ban** | 1 | Automatically ban players who are kicked for low karma. |
+| **ttt_karma_low_ban_minutes** | 60 | Length of the karma autokick ban in minutes. 0 = permanent ban. |
+| **ttt_karma_revenge_enabled** | 1 | Reduce the karma penalty for damaging/killing a teammate who recently attacked you first. |
+| **ttt_karma_revenge_window** | 5 | How many seconds after being attacked by a teammate that hitting back still counts as "revenge" for **ttt_karma_revenge_enabled**. |
+| **ttt_karma_revenge_reduction** | 0.5 | Fraction by which the karma penalty is reduced for a qualifying revenge hit (**0.5** = half penalty, **1** = no penalty). |
+| **ttt_karma_fire_catch_window** | 2.5 | Seconds after a firenade/C4 fire ignites during which a teammate found in its blast footprint is marked "caught" (fully karma-penalized). Teammates who enter after this window has closed take no karma-penalized fire damage. |
+| **ttt_karma_fire_decay_fraction** | 1.0 | Fraction of a fire's remaining lifetime (from the moment a teammate is caught) over which their karma penalty decays to zero. **1.0** = decays across the fire's full remaining life. Lower values decay faster (more forgiving), higher values decay slower. |
+| **ttt_karma_fire_kill_min_penalty** | 0.5 | Minimum fraction of the normal kill penalty that always applies to a friendly-fire kill via fire, once the victim was ever caught. Prevents fire kills from becoming fully karma-free just because decay ran its course. |
+| **ttt_karma_debugspam** | 0 | Print verbose karma calculation details to the server console for every karma event. |

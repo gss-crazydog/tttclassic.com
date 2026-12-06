@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TTT Classic Custom Player Models and Skins - TTT Classic</title>
+  <meta name="description" content="Create custom skins, configure info.txt and player colors, set server defaults, and import player models.">
+  <link rel="icon" href="assets/icon_ttt.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-guide" data-guide="player_models">
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="vgui-button sidebar-toggle" id="sidebarToggle" aria-label="Show sections" aria-expanded="false">Sections</button>
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="22" height="22">
+        <span class="brand-name">TTT Classic</span>
+        <span class="brand-sub">Guides</span>
+      </a>
+      <nav class="header-links" aria-label="Site navigation">
+        <a href="index.html">Home</a>
+        <a href="guides.html" class="is-active">Guides</a>
+        <a href="https://steamcommunity.com/app/4570530/workshop/" target="_blank" rel="noopener">Workshop</a>
+        <a href="https://discord.gg/MV4PawNZDn" target="_blank" rel="noopener">Discord</a>
+        <a href="https://store.steampowered.com/app/4570530/" target="_blank" rel="noopener">Steam</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="guide-layout">
+    <aside class="sidebar vgui-frame" id="sidebar" aria-label="Sections of this guide">
+      <div class="frame-title"><img class="ttt-icon" src="assets/icon_ttt.png" alt="" width="16" height="16"><span>Sections</span></div>
+      <div class="sidebar-filter">
+        <input type="search" id="tocFilter" class="vgui-input" placeholder="Filter sections" aria-label="Filter sections">
+      </div>
+      <ol class="toc-list" id="tocList">
+        <li class="toc-item" data-toc-text="introduction"><a class="toc-link" href="#introduction" data-section-id="introduction"><span class="toc-label">Introduction</span></a></li><li class="toc-item" data-toc-text="making a skin"><a class="toc-link" href="#making-a-skin" data-section-id="making-a-skin"><span class="toc-label">Making a Skin</span></a></li><li class="toc-item" data-toc-text="player colors"><a class="toc-link" href="#player-colors" data-section-id="player-colors"><span class="toc-label">Player Colors</span></a></li><li class="toc-item" data-toc-text="turning the colors off or on"><a class="toc-link" href="#turning-the-colors-off-or-on" data-section-id="turning-the-colors-off-or-on"><span class="toc-label">Turning the Colors Off or On</span></a></li><li class="toc-item" data-toc-text="the info.txt file"><a class="toc-link" href="#the-info-txt-file" data-section-id="the-info-txt-file"><span class="toc-label">The info.txt File</span></a></li><li class="toc-item" data-toc-text="choosing your own look"><a class="toc-link" href="#choosing-your-own-look" data-section-id="choosing-your-own-look"><span class="toc-label">Choosing Your Own Look</span></a></li><li class="toc-item" data-toc-text="server defaults"><a class="toc-link" href="#server-defaults" data-section-id="server-defaults"><span class="toc-label">Server Defaults</span></a></li><li class="toc-item" data-toc-text="importing a player model"><a class="toc-link" href="#importing-a-player-model" data-section-id="importing-a-player-model"><span class="toc-label">Importing a Player Model</span></a></li>
+      </ol>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="guide-main vgui-frame">
+      <div class="frame-title"><img class="ttt-icon" src="assets/icon_ttt.png" alt="" width="16" height="16"><h1>TTT Classic Custom Player Models and Skins</h1></div>
+      <nav class="sheet-tabs" aria-label="Guides">
+          <a class="sheet-tab" href="commands.html">Settings &amp; Commands</a>
+          <a class="sheet-tab" href="mapping.html">Mapping</a>
+          <a class="sheet-tab" href="entity_menu.html">Entity Menu</a>
+          <a class="sheet-tab" href="workshop.html">Workshop</a>
+          <a class="sheet-tab is-active" href="player_models.html" aria-current="page">Player Models &amp; Skins</a>
+      </nav>
+      <div class="sheet-page">
+        <div class="guide-intro">
+          <p class="guide-lead">Create custom skins, configure info.txt and player colors, set server defaults, and import player models.</p>
+          <div class="guide-toolbar">
+            <input type="search" id="pageSearch" class="vgui-input page-search-input" placeholder="Search this guide (press /)" aria-label="Search this guide">
+            <span class="page-search-status" id="pageSearchStatus" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <article class="guide-content" id="guideContent">
+        <section class="guide-section" id="introduction" data-section-title="Introduction">
+  <h2 class="section-title">Introduction<a class="anchor-link" href="#introduction" aria-label="Link to Introduction">#</a></h2>
+  <div class="section-body">
+<p>This guide covers custom player models and skins in TTT Classic: making a skin for a player model, how skins take the player colors, picking the models and skins you see yourself, setting them for everyone on a server you host, and importing a Counter-Strike 1.6 or Half-Life player model.</p>
+<h3 id="introduction--models-and-skins" class="sub-heading sub-heading--1">Models and Skins<a class="anchor-link" href="#introduction--models-and-skins" aria-label="Link to Models and Skins">#</a></h3>
+<ul class="guide-list"><li>A <strong>player model</strong> is a <strong>.mdl</strong> file in its own folder, <strong>models/player/&lt;name&gt;/&lt;name&gt;.mdl</strong>. A custom model can be drawn in place of one of the four built-in models (arctic, guerilla, leet and terror) as long as it is built like them.</li><li>A <strong>skin</strong> replaces some or all of the textures of a player model. It does not need a new <strong>.mdl</strong>, only textures that fit the model's existing UV layout.</li></ul>
+<h3 id="introduction--who-decides-what-a-player-wears" class="sub-heading sub-heading--1">Who Decides What a Player Wears<a class="anchor-link" href="#introduction--who-decides-what-a-player-wears" aria-label="Link to Who Decides What a Player Wears">#</a></h3>
+<ul class="guide-list"><li>A map decides what every player wears with a <strong>ttt_playermodel</strong> entity, and that always wins. See the TTT Classic Mapping guide for its keyvalues.</li><li>Where a map does not, a server can replace each built-in model or give it a skin. See the Server Defaults section.</li><li>On top of that, each player can pick a skin or a whole player model for what they see themselves. See the Choosing Your Own Look section.</li></ul>
+<p>Corpses wear the skin of the player they were.</p>
+<p>Models and skins in a Workshop addon work the same way, the <strong>models</strong> folder of an addon is already mounted.</p>
+  </div>
+</section><section class="guide-section" id="making-a-skin" data-section-title="Making a Skin">
+  <h2 class="section-title">Making a Skin<a class="anchor-link" href="#making-a-skin" aria-label="Link to Making a Skin">#</a></h2>
+  <div class="section-body">
+<p>Put 8-bit BMP files in a folder named after the skin, next to the model:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>models/player/&lt;model&gt;/skins/&lt;skin&gt;/&lt;texture name&gt;.bmp</code></pre></div>
+<ul class="guide-list"><li><strong>&lt;model&gt;</strong> is the model folder, for example <strong>leet</strong>, <strong>terror</strong>, <strong>guerilla</strong> or <strong>arctic</strong>.</li><li><strong>&lt;skin&gt;</strong> is the name of the skin, which a map uses in <strong>ttt_playermodel</strong> together with the model. Skins of different models are separate even if they have the same name.</li><li>Each BMP replaces the model texture with the same name. Write the name in lowercase, so the texture <strong>RemapL_160_255_255.bmp</strong> is replaced by <strong>remapl_160_255_255.bmp</strong>. The case matters on Linux.</li><li>The BMP must be an uncompressed 8-bit (256 color) BMP with exactly the size of the texture it replaces.</li><li>A texture without a file keeps its normal look, so a skin can be a single file.</li><li>A tool like Crowbar or Half-Life Model Viewer shows the texture names of a model and exports the originals to paint over.</li></ul>
+<h3 id="making-a-skin--keep-it-short" class="sub-heading sub-heading--1">Keep It Short<a class="anchor-link" href="#making-a-skin--keep-it-short" aria-label="Link to Keep It Short">#</a></h3>
+<p>The whole path of every BMP, <strong>models/player/&lt;model&gt;/skins/&lt;skin&gt;/&lt;texture&gt;.bmp</strong>, can be at most 63 characters, so a skin with long texture names or on a long model name has even less room. A skin that goes over is left out, and the console or server log says which path was too long.</p>
+<p>To give a skin a title and an author, and to turn the player colors off or on for a texture, see The info.txt File and Turning the Colors Off or On sections.</p>
+  </div>
+</section><section class="guide-section" id="player-colors" data-section-title="Player Colors">
+  <h2 class="section-title">Player Colors<a class="anchor-link" href="#player-colors" aria-label="Link to Player Colors">#</a></h2>
+  <div class="section-body">
+<p>The body of most player models is a "Remap" texture. Its name, <strong>Remap&lt;id&gt;_&lt;a&gt;_&lt;b&gt;_&lt;c&gt;</strong>, says which palette entries follow the player color:</p>
+<ul class="guide-list"><li>Entries below <strong>a</strong> never change.</li><li>Entries <strong>a</strong> to <strong>b</strong> take the top color of the player.</li><li>Entries <strong>b + 1</strong> to <strong>c</strong> take the bottom color.</li></ul>
+<p>The older <strong>DM_Base</strong> texture works the same way with fixed ranges: 160 to 191 for the top color and 192 to 223 for the bottom color.</p>
+<p>The color keeps the shading of each palette entry, so folds and seams stay. A skin of a Remap texture should paint the parts that follow the player color with the palette entries of those ranges, like the original texture does. A skin that wants fixed colors on a Remap texture either uses only palette entries below <strong>a</strong>, or turns the colors off as in the Turning the Colors Off or On section.</p>
+<p>A map can give a model any color with the <strong>playercolor</strong> and <strong>playerbottomcolor</strong> keyvalues of <strong>ttt_playermodel</strong>, or draw a skin exactly as painted with <strong>colorskin</strong>. See the TTT Classic Mapping guide.</p>
+  </div>
+</section><section class="guide-section" id="turning-the-colors-off-or-on" data-section-title="Turning the Colors Off or On">
+  <h2 class="section-title">Turning the Colors Off or On<a class="anchor-link" href="#turning-the-colors-off-or-on" aria-label="Link to Turning the Colors Off or On">#</a></h2>
+  <div class="section-body">
+<p><strong>Most skins do not need this.</strong> A BMP named after its texture takes the player colors exactly when the texture does. Only use the <strong>textures</strong> section of a skin's <strong>info.txt</strong> to turn the colors off for a texture that has them, or on for a texture that does not.</p>
+<p>The player colors follow the name of the BMP, not the name of the texture it replaces. The <strong>textures</strong> section names the BMP for a texture, as <strong>"&lt;model texture&gt;" "&lt;BMP&gt;"</strong>, both without <strong>.bmp</strong>:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>"info"
+{
+	"title"		"Red Camo"
+	"textures"
+	{
+		"Remap1_128_191_255"	"redcamo"
+		"Backpack1"				"remap2_128_191_255"
+	}
+}</code></pre></div>
+<ul class="guide-list"><li><strong>Off:</strong> <strong>redcamo.bmp</strong> replaces the Remap texture <strong>Remap1_128_191_255</strong>. Its name is not a Remap name, so it is drawn exactly as painted and ignores the player colors and a map's <strong>playercolor</strong>.</li><li><strong>On:</strong> <strong>remap2_128_191_255.bmp</strong> replaces <strong>Backpack1</strong>, which has no colors of its own. Its name is a Remap name, so its palette entries 128 to 191 take the top color and 192 to 255 the bottom color.</li></ul>
+<p>The BMP must still have the size of the texture it replaces, and its name can only have letters, digits, _, - and . (a period).</p>
+  </div>
+</section><section class="guide-section" id="the-info-txt-file" data-section-title="The info.txt File">
+  <h2 class="section-title">The info.txt File<a class="anchor-link" href="#the-info-txt-file" aria-label="Link to The info.txt File">#</a></h2>
+  <div class="section-body">
+<p>A model or a skin can have an <strong>info.txt</strong> in its folder, which is optional:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>models/player/&lt;model&gt;/info.txt
+models/player/&lt;model&gt;/skins/&lt;skin&gt;/info.txt</code></pre></div>
+<p>It gives the name and the author the Player Models and Skins dialog shows. Without it the folder name is the name. The text is shown exactly as written, except that a leading # and any &amp; are dropped. A skin's <strong>info.txt</strong> can also have a <strong>textures</strong> section, see the Turning the Colors Off or On section.</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>"info"
+{
+	"title"		"Arctic Frost"
+	"author"	"Someone"
+}</code></pre></div>
+<p>A server sends it along with a model or skin it uses (a map's <strong>ttt_playermodel</strong> or a server default), so players who download it see its name in the dialog and get the skin's <strong>textures</strong> section. The dialog draws the model itself, wearing the skin, so no picture is needed.</p>
+<h3 id="the-info-txt-file--limits" class="sub-heading sub-heading--1">Limits<a class="anchor-link" href="#the-info-txt-file--limits" aria-label="Link to Limits">#</a></h3>
+<p>The dialog only lists what is inside these limits, so it can not set a bad value. A file outside them is left out and the console says why.</p>
+<div class="table-wrap"><table class="guide-table"><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody><tr><td>Model folder and skin folder names</td><td>Letters, digits, _, - and . only, and not starting with .</td></tr><tr><td>Model path <strong>models/player/&lt;name&gt;/&lt;name&gt;.mdl</strong></td><td>At most 63 characters, so the folder name is at most 22</td></tr><tr><td>Skin file path <strong>models/player/&lt;model&gt;/skins/&lt;skin&gt;/&lt;texture&gt;.bmp</strong>, for the longest file in the folder</td><td>At most 63 characters, the same limit a map's skin has</td></tr><tr><td><strong>title</strong> and <strong>author</strong> of an <strong>info.txt</strong></td><td>Cut off after 32 bytes</td></tr></tbody></table></div>
+<p>The skin BMPs must also match the size of the texture they replace. A texture that does not is skipped when drawn and the console says so.</p>
+  </div>
+</section><section class="guide-section" id="choosing-your-own-look" data-section-title="Choosing Your Own Look">
+  <h2 class="section-title">Choosing Your Own Look<a class="anchor-link" href="#choosing-your-own-look" aria-label="Link to Choosing Your Own Look">#</a></h2>
+  <div class="section-body">
+<p>Every player can pick a skin, or a whole player model with a skin on top of it, for each of the four built-in models (arctic, guerilla, leet and terror). Open <strong>Player Models and Skins</strong> from the main menu, or from the settings under Gameplay. Only the player who picks it sees it. Other players, the server and the hitboxes are not affected.</p>
+<figure class="guide-figure"><a class="figure-zoom" href="images/player_models/player_looks.png" aria-label="Show full size"><img src="images/player_models/player_looks.png" alt="The Player Models and Skins dialog." width="662" height="496" loading="lazy"></a><figcaption>The Player Models and Skins dialog.</figcaption></figure>
+<ul class="guide-list"><li>A look a map forces with a <strong>ttt_playermodel</strong> always wins. The pick only applies to a built-in model the server chose by itself.</li><li>A pick also replaces the model and skin the server set for that slot, see the Server Defaults section.</li><li>A server can turn picks off with <strong>ttt_allow_client_looks 0</strong>.</li><li><strong>Random</strong> picks a look for the built-in model, again on every round. Everyone wearing that model gets the same look that round. A random skin is any skin of the model or none. A random model is any model the slot can use (the built-in one too), always with a random skin.</li><li>The dialog draws each model wearing its skin. <strong>Preview colors</strong> lets you view how the model and skin will be colored.</li></ul>
+<h3 id="choosing-your-own-look--what-the-dialog-offers" class="sub-heading sub-heading--1">What the Dialog Offers<a class="anchor-link" href="#choosing-your-own-look--what-the-dialog-offers" aria-label="Link to What the Dialog Offers">#</a></h3>
+<p>Any folder of <strong>models/player</strong> can be picked for any of the four slots (a "slot" is the built-in model the server gave the player), as long as the model matches the built-in models. It has to be built the same way as them, with the same skeleton, animations and size, so it moves and holds weapons correctly. A model that does not match is not listed. The skins listed with a model are the skins in its own <strong>skins</strong> folder.</p>
+  </div>
+</section><section class="guide-section" id="server-defaults" data-section-title="Server Defaults">
+  <h2 class="section-title">Server Defaults<a class="anchor-link" href="#server-defaults" aria-label="Link to Server Defaults">#</a></h2>
+  <div class="section-body">
+<p>Each round every player wears one of the four built-in models (arctic, guerilla, leet and terror), picked at random. A server can have each of them drawn as another model, with a skin, or both, for every player:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>ttt_default_model_arctic "mymodel"
+ttt_default_skin_terror "ice"</code></pre></div>
+<p>A game you host from <strong>Create Server</strong> sets them on the <strong>Player Models</strong> tab, which lists every model and skin you have, Workshop addons included. Changing them while you host loads the map again.</p>
+<ul class="guide-list"><li><strong>ttt_default_model_&lt;model&gt;</strong> is a folder of <strong>models/player</strong>. Empty keeps the built-in model. The model must be at <strong>models/player/&lt;name&gt;/&lt;name&gt;.mdl</strong>, a path of at most 63 characters, and the name can only have letters, digits, _, - and . (a period). Players download it from the server like any other model, including a <strong>&lt;name&gt;t.mdl</strong> texture file.</li><li>Only the look changes. On the server the players still wear the built-in model, so the hitboxes, the animations and a <strong>ttt_logic_player_model</strong> check are those of the built-in model. The replacement must match the built-in model the same way a player's own pick does (see the Choosing Your Own Look section). Where it does not, players see the built-in model, without the skin, and the console says why.</li><li><strong>ttt_default_skin_&lt;model&gt;</strong> is a skin of the model that slot is drawn as (the replacement, if there is one). Empty is no skin. The skin is colored with the round color like a stock model.</li><li>They are read when a map loads, so a change takes effect on the next map. A value that can not be used is ignored and the server log says why.</li><li>A <strong>ttt_playermodel</strong> of the map still wins over them.</li><li>A player's own pick for that slot still applies on top. With <strong>ttt_allow_client_looks 0</strong> every player sees the server's model and skin.</li></ul>
+<p>A map can use at most 127 different skin names at once, the skins of the server defaults included. A skin that goes over is left out, and the server log says so.</p>
+  </div>
+</section><section class="guide-section" id="importing-a-player-model" data-section-title="Importing a Player Model">
+  <h2 class="section-title">Importing a Player Model<a class="anchor-link" href="#importing-a-player-model" aria-label="Link to Importing a Player Model">#</a></h2>
+  <div class="section-body">
+<p><strong>Import model...</strong> in the Player Models and Skins dialog turns a Counter-Strike 1.6 or Half-Life player model into a TTT one. Pick the <strong>.mdl</strong> with <strong>Browse...</strong> (it browses the <strong>TTTClassic</strong> folder) or type the full path of a model anywhere on the computer into <strong>Model file</strong>. A <strong>&lt;name&gt;T.mdl</strong> texture file next to it is read too. The model is saved to <strong>ttt_addon/models/player/&lt;folder&gt;/</strong> with an <strong>info.txt</strong> of the title and author, and the dialog offers it for every slot right away.</p>
+<figure class="guide-figure"><a class="figure-zoom" href="images/player_models/import_model.png" aria-label="Show full size"><img src="images/player_models/import_model.png" alt="Import a Player Model." width="552" height="406" loading="lazy"></a><figcaption>Import a Player Model.</figcaption></figure>
+<p><strong>Color the clothing with the player color</strong>, on by default, makes the model's clothing take the player color like the built-in models. It finds the clothing of the upper and the lower body by its color and colors whole pieces of cloth, so it is rough: straps or patches on the clothing can take the color too, and skin, faces, hands and black gear stay as painted. A model that already uses player colors ("Remap" or "DM_Base" textures, most Half-Life models) is left as its author made it. Turn it off to keep the model's own colors.</p>
+<h3 id="importing-a-player-model--what-it-can-not-do" class="sub-heading sub-heading--1">What It Can Not Do<a class="anchor-link" href="#importing-a-player-model--what-it-can-not-do" aria-label="Link to What It Can Not Do">#</a></h3>
+<ul class="guide-list"><li>Only models with a Biped skeleton can be imported, like the Counter-Strike and Half-Life player models and most models made from them. A model without the bones a weapon attaches to is refused.</li><li>The mouth does not move on a model without the jaw bone of the Counter-Strike models.</li></ul>
+<p>When an import fails, the dialog says so and the console has the reason.</p>
+  </div>
+</section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>TTT Classic by Crazydog</span>
+    <a href="index.html">Home</a>
+    <a href="guides.html">Guides</a>
+    <a href="https://store.steampowered.com/app/4570530/" target="_blank" rel="noopener">Steam</a>
+    <a href="https://steamcommunity.com/app/4570530/workshop/" target="_blank" rel="noopener">Workshop</a>
+    <a href="https://discord.gg/MV4PawNZDn" target="_blank" rel="noopener">Discord</a>
+  </footer>
+
+  <button type="button" class="vgui-button back-to-top" id="backToTop" aria-label="Back to top">Top</button>
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
