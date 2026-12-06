@@ -682,7 +682,6 @@ def render_home_page(output_dir: Path) -> str:
             f'<figure class="shot-card">'
             f'<a class="figure-zoom" href="{src}" aria-label="Show full size">'
             f'<img src="{src}" alt="{html.escape(cap)}"{dims} loading="lazy"></a>'
-            f"<figcaption>{html.escape(cap)}</figcaption>"
             "</figure>"
         )
 

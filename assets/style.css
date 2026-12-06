@@ -658,7 +658,6 @@ strong { color: var(--text); }
   border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
   background: var(--edge-dark);
 }
-.shot-card figcaption { margin-top: 5px; font-size: 12.5px; color: var(--text-dim); }
 
 .guide-index-table .guide-table { min-width: 480px; }
 .guide-index-table td:first-child a { font-weight: bold; }
