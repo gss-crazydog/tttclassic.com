@@ -46,6 +46,12 @@ GUIDES: List[GuideMeta] = [
         description="Entity reference, keyvalues, spawnflags, I/O, map-specific files, and conventions for GoldSrc TTT maps.",
     ),
     GuideMeta(
+        slug="jack_setup",
+        title="How to Set Up J.A.C.K. / Hammer for TTT Classic",
+        short_title="J.A.C.K. Setup",
+        description="Step-by-step setup for J.A.C.K. (and Hammer): game profile, FGDs, directories, WAD textures, build tools, and your first map.",
+    ),
+    GuideMeta(
         slug="entity_menu",
         title="Entity Menu System",
         short_title="Entity Menu",

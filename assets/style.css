@@ -608,7 +608,7 @@ strong { color: var(--text); }
   border: 1px solid;
   border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
 }
-.home-panel-body > p:first-child { margin-top: 0; max-width: 78ch; }
+.home-panel-body > p:first-child { margin-top: 0; }
 
 .roles-grid {
   display: grid;
