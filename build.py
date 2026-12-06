@@ -41,6 +41,12 @@ GUIDES: List[GuideMeta] = [
         description="Complete reference for server CVars, client CVars, console commands, karma, voting, bots, and admin tools.",
     ),
     GuideMeta(
+        slug="dedicated_server",
+        title="How to Host a TTT Classic Dedicated Server",
+        short_title="Dedicated Server",
+        description="Install, configure, launch, update, and open firewall ports for a TTT Classic dedicated server with SteamCMD.",
+    ),
+    GuideMeta(
         slug="mapping",
         title="TTT Classic Mapping",
         short_title="Mapping",

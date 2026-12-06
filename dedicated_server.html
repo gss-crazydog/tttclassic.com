@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Host a TTT Classic Dedicated Server - TTT Classic</title>
+  <meta name="description" content="Install, configure, launch, update, and open firewall ports for a TTT Classic dedicated server with SteamCMD.">
+  <link rel="icon" href="assets/icon_ttt.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-guide" data-guide="dedicated_server">
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="vgui-button sidebar-toggle" id="sidebarToggle" aria-label="Show sections" aria-expanded="false">Sections</button>
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="22" height="22">
+        <span class="brand-name">TTT Classic</span>
+        <span class="brand-sub">Guides</span>
+      </a>
+      <nav class="header-links" aria-label="Site navigation">
+        <a href="index.html">Home</a>
+        <a href="guides.html" class="is-active">Guides</a>
+        <a href="https://steamcommunity.com/app/4570530/workshop/" target="_blank" rel="noopener">Workshop</a>
+        <a href="https://discord.gg/MV4PawNZDn" target="_blank" rel="noopener">Discord</a>
+        <a href="https://store.steampowered.com/app/4570530/" target="_blank" rel="noopener">Steam</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="guide-layout">
+    <aside class="sidebar vgui-frame" id="sidebar" aria-label="Sections of this guide">
+      <div class="frame-title"><img class="ttt-icon" src="assets/icon_ttt.png" alt="" width="16" height="16"><span>Sections</span></div>
+      <div class="sidebar-filter">
+        <input type="search" id="tocFilter" class="vgui-input" placeholder="Filter sections" aria-label="Filter sections">
+      </div>
+      <ol class="toc-list" id="tocList">
+        <li class="toc-item" data-toc-text="install the server with steamcmd"><a class="toc-link" href="#install-the-server-with-steamcmd" data-section-id="install-the-server-with-steamcmd"><span class="toc-label">Install the Server with SteamCMD</span></a></li><li class="toc-item" data-toc-text="update steam_appid.txt"><a class="toc-link" href="#update-steam-appid-txt" data-section-id="update-steam-appid-txt"><span class="toc-label">Update steam_appid.txt</span></a></li><li class="toc-item" data-toc-text="configure your server"><a class="toc-link" href="#configure-your-server" data-section-id="configure-your-server"><span class="toc-label">Configure Your Server</span></a></li><li class="toc-item" data-toc-text="start your server"><a class="toc-link" href="#start-your-server" data-section-id="start-your-server"><span class="toc-label">Start Your Server</span></a></li><li class="toc-item" data-toc-text="updating the server"><a class="toc-link" href="#updating-the-server" data-section-id="updating-the-server"><span class="toc-label">Updating the Server</span></a></li><li class="toc-item" data-toc-text="allow steam voice through your firewall"><a class="toc-link" href="#allow-steam-voice-through-your-firewall" data-section-id="allow-steam-voice-through-your-firewall"><span class="toc-label">Allow Steam Voice Through Your Firewall</span></a></li>
+      </ol>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="guide-main vgui-frame">
+      <div class="frame-title"><img class="ttt-icon" src="assets/icon_ttt.png" alt="" width="16" height="16"><h1>How to Host a TTT Classic Dedicated Server</h1></div>
+      <nav class="sheet-tabs" aria-label="Guides">
+          <a class="sheet-tab" href="commands.html">Settings &amp; Commands</a>
+          <a class="sheet-tab is-active" href="dedicated_server.html" aria-current="page">Dedicated Server</a>
+          <a class="sheet-tab" href="mapping.html">Mapping</a>
+          <a class="sheet-tab" href="jack_setup.html">J.A.C.K. Setup</a>
+          <a class="sheet-tab" href="entity_menu.html">Entity Menu</a>
+          <a class="sheet-tab" href="workshop.html">Workshop</a>
+          <a class="sheet-tab" href="player_models.html">Player Models &amp; Skins</a>
+      </nav>
+      <div class="sheet-page">
+        <div class="guide-intro">
+          <p class="guide-lead">Install, configure, launch, update, and open firewall ports for a TTT Classic dedicated server with SteamCMD.</p>
+          <div class="guide-toolbar">
+            <input type="search" id="pageSearch" class="vgui-input page-search-input" placeholder="Search this guide (press /)" aria-label="Search this guide">
+            <span class="page-search-status" id="pageSearchStatus" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <article class="guide-content" id="guideContent">
+        <section class="guide-section" id="install-the-server-with-steamcmd" data-section-title="Install the Server with SteamCMD">
+  <h2 class="section-title">Install the Server with SteamCMD<a class="anchor-link" href="#install-the-server-with-steamcmd" aria-label="Link to Install the Server with SteamCMD">#</a></h2>
+  <div class="section-body">
+<p>The first step is to download the TTT Classic Dedicated Server with SteamCMD. You can learn more about how to use SteamCMD on the <a href="https://developer.valvesoftware.com/wiki/SteamCMD" target="_blank" rel="noopener">Valve Developer Wiki</a>.</p>
+<ol class="guide-list"><li><a href="https://developer.valvesoftware.com/wiki/SteamCMD" target="_blank" rel="noopener">Download and install SteamCMD</a>.</li><li>Run SteamCMD, and run the following commands:</li></ol>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>// &lt;path&gt; should be the path (relative or absolute) to where you want to install the server
+force_install_dir &lt;path&gt;
+login anonymous
+app_update 4753110 validate
+quit</code></pre></div>
+  </div>
+</section><section class="guide-section" id="update-steam-appid-txt" data-section-title="Update steam_appid.txt">
+  <h2 class="section-title">Update steam_appid.txt<a class="anchor-link" href="#update-steam-appid-txt" aria-label="Link to Update steam_appid.txt">#</a></h2>
+  <div class="section-body">
+<h3 id="update-steam-appid-txt--these-steps-are-very-important-otherwise-players-will-not-be-able-to-find-or-connect-to-your-server" class="sub-heading sub-heading--1">These steps are very important, otherwise players will not be able to find or connect to your server<a class="anchor-link" href="#update-steam-appid-txt--these-steps-are-very-important-otherwise-players-will-not-be-able-to-find-or-connect-to-your-server" aria-label="Link to These steps are very important, otherwise players will not be able to find or connect to your server">#</a></h3>
+<ol class="guide-list"><li>In your dedicated server files, next to the <strong><code class="inline-literal">ttt</code></strong> folder, find or create a text file called <strong><code class="inline-literal">steam_appid.txt</code></strong>. Inside that file, put <strong><code class="inline-literal">4570530</code></strong> (without quotes) and nothing else.</li><li>Make <strong><code class="inline-literal">steam_appid.txt</code></strong> read-only: On Windows: Right-click -&gt; Properties -&gt; check <strong>Read-only</strong> -&gt; OK. On Linux: <code class="inline-literal">chmod a-w steam_appid.txt</code></li></ol>
+<p>To verify, your server file structure should look like (along with other files and folders):</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>Half-Life/
+  valve/
+  ttt/
+  steam_appid.txt</code></pre></div>
+  </div>
+</section><section class="guide-section" id="configure-your-server" data-section-title="Configure Your Server">
+  <h2 class="section-title">Configure Your Server<a class="anchor-link" href="#configure-your-server" aria-label="Link to Configure Your Server">#</a></h2>
+  <div class="section-body">
+<p>The server comes pre-configured, but you can customize any setting. Look inside <strong><code class="inline-literal">server.cfg</code></strong> for all the configuration values that you can change.</p>
+<a class="link-card link-card--internal" href="commands.html"><span class="link-card-eyebrow">TTT Classic Guide</span><span class="link-card-title">TTT Classic Settings and Commands</span><span class="link-card-desc">Complete reference for server CVars, client CVars, console commands, karma, voting, bots, and admin tools.</span></a>
+  </div>
+</section><section class="guide-section" id="start-your-server" data-section-title="Start Your Server">
+  <h2 class="section-title">Start Your Server<a class="anchor-link" href="#start-your-server" aria-label="Link to Start Your Server">#</a></h2>
+  <div class="section-body">
+<h3 id="start-your-server--windows" class="sub-heading sub-heading--1">Windows<a class="anchor-link" href="#start-your-server--windows" aria-label="Link to Windows">#</a></h3>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>hlds.exe -console -game ttt +maxplayers 32 +map ttt_pinned +port 27015</code></pre></div>
+<h3 id="start-your-server--linux" class="sub-heading sub-heading--1">Linux<a class="anchor-link" href="#start-your-server--linux" aria-label="Link to Linux">#</a></h3>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>./hlds_run -console -game ttt +maxplayers 32 +map ttt_pinned +port 27015</code></pre></div>
+<p>See the <a href="https://developer.valvesoftware.com/wiki/Half-Life_Dedicated_Server" target="_blank" rel="noopener">Valve Developer Wiki</a> for more information on HLDS.</p>
+  </div>
+</section><section class="guide-section" id="updating-the-server" data-section-title="Updating the Server">
+  <h2 class="section-title">Updating the Server<a class="anchor-link" href="#updating-the-server" aria-label="Link to Updating the Server">#</a></h2>
+  <div class="section-body">
+<p>When an update is released, you can update your server using SteamCMD:</p>
+<div class="code-block"><button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre><code>force_install_dir &lt;path&gt; // same as when you first installed
+login anonymous
+app_update 4753110
+quit</code></pre></div>
+  </div>
+</section><section class="guide-section" id="allow-steam-voice-through-your-firewall" data-section-title="Allow Steam Voice Through Your Firewall">
+  <h2 class="section-title">Allow Steam Voice Through Your Firewall<a class="anchor-link" href="#allow-steam-voice-through-your-firewall" aria-label="Link to Allow Steam Voice Through Your Firewall">#</a></h2>
+  <div class="section-body">
+<h3 id="allow-steam-voice-through-your-firewall--dedicated-server-firewall-configuration-for-steam-voice" class="sub-heading sub-heading--1">Dedicated Server Firewall Configuration for Steam Voice<a class="anchor-link" href="#allow-steam-voice-through-your-firewall--dedicated-server-firewall-configuration-for-steam-voice" aria-label="Link to Dedicated Server Firewall Configuration for Steam Voice">#</a></h3>
+<p>TTT Classic's custom Steam Voice system (3D Positional Audio) requires specific network ports to be open on your server's firewall to function correctly.</p>
+<p><strong>Note:</strong> This is generally <strong>only required for Dedicated Servers</strong>. Host-run Listen Servers that utilize Steam Networking will automatically route traffic and punch through NAT/firewalls, meaning you do <strong>not</strong> need to open or forward any ports manually.</p>
+<h4 id="allow-steam-voice-through-your-firewall--which-port-to-open-dedicated-servers-only" class="sub-heading sub-heading--2">Which Port to Open (Dedicated Servers Only)<a class="anchor-link" href="#allow-steam-voice-through-your-firewall--which-port-to-open-dedicated-servers-only" aria-label="Link to Which Port to Open (Dedicated Servers Only)">#</a></h4>
+<ul class="guide-list"><li><strong>Port</strong>: <strong>27030</strong> (or the custom port set by the <em><code class="inline-literal">ttt_steam_voice_port</code></em> CVar)</li><li><strong>Protocol</strong>: <strong>UDP</strong> (both inbound and outbound)</li></ul>
+<h4 id="allow-steam-voice-through-your-firewall--why-this-is-required" class="sub-heading sub-heading--2">Why This Is Required<a class="anchor-link" href="#allow-steam-voice-through-your-firewall--why-this-is-required" aria-label="Link to Why This Is Required">#</a></h4>
+<p>Depending on your dedicated server's configured voice transport protocol (<em><code class="inline-literal">ttt_steam_voice_protocol</code></em>):</p>
+<ul class="guide-list"><li><strong>Protocol 0 (Direct UDP)</strong>: Clients establish direct UDP connections to the server's voice port. If UDP port 27030 is blocked, players will not receive or transmit voice data.</li><li><strong>Protocol 2 (Steam Direct IP / SteamNetworkingSockets)</strong>: The server establishes direct IP-to-IP voice connections authenticated through Steam. This bypasses the Steam relay servers for lower latency but requires the UDP voice port to be open to accept incoming traffic from clients.</li><li><strong>Protocol 1 (Steam P2P Relay)</strong>: Although packets are routed through Steam's P2P relay network, having your UDP ports open on a dedicated server facilitates a faster, direct connection fallback if a direct P2P route becomes available.</li></ul>
+<p><strong>Multi-server Hosting:</strong> If you run multiple dedicated servers on the same machine, make sure each server is assigned a unique voice port (e.g., <em>27030</em>, <em>27031</em>, etc.) using <em><code class="inline-literal">ttt_steam_voice_port</code></em>, and open each corresponding UDP port in your firewall.</p>
+  </div>
+</section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>TTT Classic by Crazydog</span>
+    <a href="index.html">Home</a>
+    <a href="guides.html">Guides</a>
+    <a href="https://store.steampowered.com/app/4570530/" target="_blank" rel="noopener">Steam</a>
+    <a href="https://steamcommunity.com/app/4570530/workshop/" target="_blank" rel="noopener">Workshop</a>
+    <a href="https://discord.gg/MV4PawNZDn" target="_blank" rel="noopener">Discord</a>
+  </footer>
+
+  <button type="button" class="vgui-button back-to-top" id="backToTop" aria-label="Back to top">Top</button>
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
