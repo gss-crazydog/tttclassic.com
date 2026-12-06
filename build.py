@@ -669,10 +669,10 @@ DISCORD_ICON_SVG = (
 
 def render_home_page(output_dir: Path) -> str:
     screenshots = [
-        ("images/site/ironsights.png", "Aiming down sights with player health and karma status under the crosshair."),
-        ("images/site/lighthouse.png", "Custom GoldSrc maps built for TTT Classic."),
-        ("images/site/traitor.jpg", "Close-quarters social deduction in Half-Life's engine."),
-        ("images/site/ping.jpg", "World pings let players mark locations and suspects for their team."),
+        ("images/site/boat.jpg", "A round in progress on a boat, watched in spectator Free Look."),
+        ("images/site/traitor_room.jpg", "A traitor's view of a room full of bodies."),
+        ("images/site/detective.jpg", "A badly wounded detective under fire beside a body."),
+        ("images/site/round_report.jpg", "The round report after the traitors win."),
     ]
     shot_cards: List[str] = []
     for src, cap in screenshots:
