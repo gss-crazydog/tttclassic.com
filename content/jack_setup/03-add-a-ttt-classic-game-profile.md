@@ -31,7 +31,7 @@
 On the "Game" tab, click the "Add" button. Add the following FGDs:
 
 - `C:/Program Files/J.A.C.K/halflife/zhlt.fgd`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt/ttt.fgd`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt/ttt.fgd`
 
 ![Add the FGD files](images/jack_setup/step-07.png)
 
@@ -54,9 +54,9 @@ On the "Directories" tab, set the following directories:
 
 | Directory Name | Path |
 | --- | --- |
-| **Game Executable** | `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt.exe` |
-| **Base Game Directory** | `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/valve` |
-| **Mod Directory** | `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt` |
+| **Game Executable** | `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt.exe` |
+| **Base Game Directory** | `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/valve` |
+| **Mod Directory** | `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt` |
 | **Source Maps Directory** | `C:/Users/YourUserName/bspsrc` |
 | **Model Viewer** | `C:/Program Files (x86)/Half-Life Asset Manager/HLAM.exe` |
 
@@ -68,15 +68,15 @@ On the "Textures" tab, click "Add Files...". Add all of the default Half-Life WA
 
 *Note: If you ever want to add more textures, come back to this screen and add the new WAD file.*
 
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/valve/decals.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/valve/halflife.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/valve/liquids.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/valve/xeno.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt/cs_747.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt/cs_bdog.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt/cstrike.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt/tswad.wad`
-- `C:/Program Files (x86)/steam/steamapps/common/TTT Classic/ttt/ttt.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/valve/decals.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/valve/halflife.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/valve/liquids.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/valve/xeno.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt/cs_747.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt/cs_bdog.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt/cstrike.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt/tswad.wad`
+- `C:/Program Files (x86)/steam/steamapps/common/TTTClassic/ttt/ttt.wad`
 
 ![Set up Textures](images/jack_setup/step-10.png)
 
