@@ -557,6 +557,7 @@ def load_guide_sections(guide: GuideMeta, source_dir: Path, output_dir: Path) ->
 
 
 def render_head(
+    output_dir: Path,
     title: str,
     description: str,
     url_path: str = "",
@@ -570,6 +571,7 @@ def render_head(
     canonical = f"{SITE_URL}/{url_path}" if url_path else f"{SITE_URL}/"
     image_url = f"{SITE_URL}/{image_path}"
     card_type = "summary_large_image" if large_image else "summary"
+    style_href = cache_bust(output_dir, "assets/style.css")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -586,7 +588,7 @@ def render_head(
   <meta property="og:image" content="{html.escape(image_url)}">
   <meta name="twitter:card" content="{card_type}">
   <link rel="icon" href="assets/icon_ttt.png">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="{style_href}">
 </head>"""
 
 
@@ -643,7 +645,7 @@ def render_guide_tabs(active_slug: str) -> str:
     return "\n          ".join(tabs)
 
 
-def render_guide_page(guide: GuideMeta, sections: List[Section]) -> str:
+def render_guide_page(output_dir: Path, guide: GuideMeta, sections: List[Section]) -> str:
     toc_items: List[str] = []
     article_sections: List[str] = []
 
@@ -663,7 +665,8 @@ def render_guide_page(guide: GuideMeta, sections: List[Section]) -> str:
             f"</section>"
         )
 
-    return f"""{render_head(f"{guide.title} - TTT Classic", guide.description, url_path=f"{guide.slug}.html", og_title=guide.title)}
+    site_js = cache_bust(output_dir, "assets/site.js")
+    return f"""{render_head(output_dir, f"{guide.title} - TTT Classic", guide.description, url_path=f"{guide.slug}.html", og_title=guide.title)}
 <body class="page-guide" data-guide="{guide.slug}">
 {render_header(active_nav="guides", with_sidebar_toggle=True, brand_sub="Guides")}
 
@@ -704,13 +707,13 @@ def render_guide_page(guide: GuideMeta, sections: List[Section]) -> str:
 
   <button type="button" class="vgui-button back-to-top" id="backToTop" aria-label="Back to top">Top</button>
   <div class="lightbox" id="lightbox" hidden><img alt=""></div>
-  <script src="assets/site.js"></script>
+  <script src="{site_js}"></script>
 </body>
 </html>
 """
 
 
-def render_guides_hub_page() -> str:
+def render_guides_hub_page(output_dir: Path) -> str:
     items: List[str] = []
     for g in GUIDES:
         items.append(
@@ -720,7 +723,9 @@ def render_guides_hub_page() -> str:
             "</a></li>"
         )
 
-    return f"""{render_head("Guides - TTT Classic", "Documentation for TTT Classic: settings and commands, mapping, the entity menu, the Workshop, and custom player models.", url_path="guides.html", og_title="TTT Classic Guides")}
+    site_js = cache_bust(output_dir, "assets/site.js")
+    search_js = cache_bust(output_dir, "assets/search-index.js")
+    return f"""{render_head(output_dir, "Guides - TTT Classic", "Documentation for TTT Classic: settings and commands, mapping, the entity menu, the Workshop, and custom player models.", url_path="guides.html", og_title="TTT Classic Guides")}
 <body class="page-index">
 {render_header(active_nav="guides", brand_sub="Guides")}
 
@@ -757,8 +762,8 @@ def render_guides_hub_page() -> str:
 {render_footer()}
 
   <div class="lightbox" id="lightbox" hidden><img alt=""></div>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/site.js"></script>
+  <script src="{search_js}"></script>
+  <script src="{site_js}"></script>
 </body>
 </html>
 """
@@ -805,7 +810,9 @@ def render_home_page(output_dir: Path) -> str:
             f"</tr>"
         )
 
-    return f"""{render_head("TTT Classic - Trouble in Terrorist Town for Half-Life", "A faithful demake of Trouble in Terrorist Town rebuilt for Half-Life's GoldSrc engine. Free on Steam with Workshop support, proximity voice, and full mapping tools.", url_path="", image_path="images/site/boat.jpg", large_image=True)}
+    site_js = cache_bust(output_dir, "assets/site.js")
+    search_js = cache_bust(output_dir, "assets/search-index.js")
+    return f"""{render_head(output_dir, "TTT Classic - Trouble in Terrorist Town for Half-Life", "A faithful demake of Trouble in Terrorist Town rebuilt for Half-Life's GoldSrc engine. Free on Steam with Workshop support, proximity voice, and full mapping tools.", url_path="", image_path="images/site/boat.jpg", large_image=True)}
 <body class="page-home">
 {render_header(active_nav="home")}
 
@@ -914,8 +921,8 @@ def render_home_page(output_dir: Path) -> str:
 {render_footer()}
 
   <div class="lightbox" id="lightbox" hidden><img alt=""></div>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/site.js"></script>
+  <script src="{search_js}"></script>
+  <script src="{site_js}"></script>
 </body>
 </html>
 """
@@ -932,7 +939,7 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
         sections = load_guide_sections(guide, source_dir, output_dir)
         guide_counts[guide.slug] = len(sections)
         (output_dir / f"{guide.slug}.html").write_text(
-            render_guide_page(guide, sections), encoding="utf-8"
+            render_guide_page(output_dir, guide, sections), encoding="utf-8"
         )
         for sec in sections:
             search_index.append(
@@ -958,17 +965,17 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
                     }
                 )
 
-    (output_dir / "guides.html").write_text(
-        render_guides_hub_page(), encoding="utf-8"
-    )
-    (output_dir / "index.html").write_text(
-        render_home_page(output_dir), encoding="utf-8"
-    )
     index_json = json.dumps(search_index, ensure_ascii=False, separators=(",", ":"))
     (assets_dir / "search-index.json").write_text(index_json + "\n", encoding="utf-8")
     (assets_dir / "search-index.js").write_text(
         "window.TTT_SEARCH_INDEX = " + index_json + ";\n",
         encoding="utf-8",
+    )
+    (output_dir / "guides.html").write_text(
+        render_guides_hub_page(output_dir), encoding="utf-8"
+    )
+    (output_dir / "index.html").write_text(
+        render_home_page(output_dir), encoding="utf-8"
     )
 
     total = sum(guide_counts.values())
