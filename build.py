@@ -82,6 +82,21 @@ GUIDES: List[GuideMeta] = [
 
 GUIDE_BY_FILE: Dict[str, GuideMeta] = {f"{g.slug}.html": g for g in GUIDES}
 
+PRIVACY_DOCS: List[GuideMeta] = [
+    GuideMeta(
+        slug="privacy",
+        title="TTT Classic Privacy Policy",
+        short_title="Privacy Policy",
+        description="What data TTT Classic can send to its developers, what it does not send, and your choices.",
+    ),
+    GuideMeta(
+        slug="diagnostics",
+        title="Diagnostic Data",
+        short_title="Diagnostic Data",
+        description="Every metric, log line, attribute, and report TTT Classic can send when diagnostic data is enabled.",
+    ),
+]
+
 
 def slugify(text: str) -> str:
     s = text.lower().strip()
@@ -557,6 +572,69 @@ def load_guide_sections(guide: GuideMeta, source_dir: Path, output_dir: Path) ->
     return sections
 
 
+def load_single_doc_sections(path: Path, output_dir: Path) -> Tuple[str, List[Section]]:
+    raw = path.read_text(encoding="utf-8")
+    lines = raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+    # Strip optional YAML front matter.
+    if lines and lines[0].strip() == "---":
+        end_fm = next((idx for idx in range(1, len(lines)) if lines[idx].strip() == "---"), None)
+        if end_fm is not None:
+            lines = lines[end_fm + 1 :]
+
+    # Drop leading blank lines and top-level # Title.
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and re.match(r"^#\s+", lines[0].strip()):
+        lines.pop(0)
+
+    intro_lines: List[str] = []
+    raw_sections: List[Tuple[str, List[str]]] = []
+    cur_title: Optional[str] = None
+    cur_lines: List[str] = []
+
+    for line in lines:
+        hm = re.match(r"^##\s+(.+)$", line.strip())
+        if hm:
+            if cur_title is not None:
+                raw_sections.append((cur_title, cur_lines))
+            cur_title = hm.group(1).strip()
+            cur_lines = []
+        elif cur_title is None:
+            intro_lines.append(line)
+        else:
+            cur_lines.append(line)
+
+    if cur_title is not None:
+        raw_sections.append((cur_title, cur_lines))
+
+    intro_md = "\n".join(intro_lines).strip()
+    intro_html = MarkdownRenderer("intro", output_dir).render(intro_md) if intro_md else ""
+
+    sections: List[Section] = []
+    used_ids: Dict[str, int] = {}
+    for title, sec_lines in raw_sections:
+        body = "\n".join(sec_lines).strip()
+        base_id = slugify(title)
+        count = used_ids.get(base_id, 0) + 1
+        used_ids[base_id] = count
+        sec_id = base_id if count == 1 else f"{base_id}-{count}"
+
+        renderer = MarkdownRenderer(sec_id, output_dir)
+        body_html = renderer.render(body)
+        sections.append(
+            Section(
+                id=sec_id,
+                title=title,
+                filename=path.name,
+                html_body=body_html,
+                plain_text=strip_markdown_to_plain(body),
+                entries=renderer.entries,
+            )
+        )
+    return intro_html, sections
+
+
 def render_head(
     output_dir: Path,
     title: str,
@@ -627,15 +705,16 @@ def render_footer() -> str:
     <span>TTT Classic by Crazydog</span>
     <a href="index.html">Home</a>
     <a href="guides.html">Guides</a>
+    <a href="privacy.html">Privacy</a>
     <a href="{STEAM_STORE_URL}" target="_blank" rel="noopener">Steam</a>
     <a href="{STEAM_WORKSHOP_URL}" target="_blank" rel="noopener">Workshop</a>
     <a href="{DISCORD_URL}" target="_blank" rel="noopener">Discord</a>
   </footer>"""
 
 
-def render_guide_tabs(active_slug: str) -> str:
+def render_tabs(items: List[GuideMeta], active_slug: str) -> str:
     tabs = []
-    for g in GUIDES:
+    for g in items:
         if g.slug == active_slug:
             tabs.append(
                 f'<a class="sheet-tab is-active" href="{g.slug}.html" aria-current="page">'
@@ -644,6 +723,10 @@ def render_guide_tabs(active_slug: str) -> str:
         else:
             tabs.append(f'<a class="sheet-tab" href="{g.slug}.html">{html.escape(g.short_title)}</a>')
     return "\n          ".join(tabs)
+
+
+def render_guide_tabs(active_slug: str) -> str:
+    return render_tabs(GUIDES, active_slug)
 
 
 def render_guide_page(output_dir: Path, guide: GuideMeta, sections: List[Section]) -> str:
@@ -708,6 +791,66 @@ def render_guide_page(output_dir: Path, guide: GuideMeta, sections: List[Section
 
   <button type="button" class="vgui-button back-to-top" id="backToTop" aria-label="Back to top">Top</button>
   <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+  <script src="{site_js}"></script>
+</body>
+</html>
+"""
+
+
+def render_privacy_doc_page(
+    output_dir: Path, doc: GuideMeta, intro_html: str, sections: List[Section]
+) -> str:
+    toc_items: List[str] = []
+    article_sections: List[str] = []
+
+    for sec in sections:
+        toc_items.append(
+            f'<li class="toc-item" data-toc-text="{html.escape(sec.title.lower())}">'
+            f'<a class="toc-link" href="#{sec.id}" data-section-id="{sec.id}">'
+            f'<span class="toc-label">{html.escape(sec.title)}</span>'
+            "</a>"
+            "</li>"
+        )
+        article_sections.append(
+            f'<section class="guide-section" id="{sec.id}" data-section-title="{html.escape(sec.title)}">\n'
+            f'  <h2 class="section-title">{html.escape(sec.title)}'
+            f'<a class="anchor-link" href="#{sec.id}" aria-label="Link to {html.escape(sec.title)}">#</a></h2>\n'
+            f'  <div class="section-body">\n{sec.html_body}\n  </div>\n'
+            f"</section>"
+        )
+
+    intro_block = f'<div class="guide-intro doc-intro">\n{intro_html}\n        </div>\n' if intro_html else ""
+    site_js = cache_bust(output_dir, "assets/site.js")
+    return f"""{render_head(output_dir, f"{doc.title} - TTT Classic", doc.description, url_path=f"{doc.slug}.html", og_title=doc.title)}
+<body class="page-guide page-doc" data-guide="{doc.slug}">
+{render_header(active_nav="privacy", with_sidebar_toggle=True, brand_sub="Privacy")}
+
+  <div class="guide-layout">
+    <aside class="sidebar vgui-frame" id="sidebar" aria-label="Sections of this page">
+      <div class="frame-title">{ICON_IMG}<span>Sections</span></div>
+      <ol class="toc-list" id="tocList">
+        {"".join(toc_items)}
+      </ol>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="guide-main vgui-frame">
+      <div class="frame-title">{ICON_IMG}<h1>{html.escape(doc.title)}</h1></div>
+      <nav class="sheet-tabs" aria-label="Privacy documents">
+          {render_tabs(PRIVACY_DOCS, doc.slug)}
+      </nav>
+      <div class="sheet-page">
+        {intro_block}
+        <article class="guide-content" id="guideContent">
+        {"".join(article_sections)}
+        </article>
+      </div>
+    </main>
+  </div>
+
+{render_footer()}
+
+  <button type="button" class="vgui-button back-to-top" id="backToTop" aria-label="Back to top">Top</button>
   <script src="{site_js}"></script>
 </body>
 </html>
@@ -991,10 +1134,24 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
         render_home_page(output_dir), encoding="utf-8"
     )
 
+    doc_counts: Dict[str, int] = {}
+    for doc in PRIVACY_DOCS:
+        doc_path = source_dir / f"{doc.slug}.md"
+        if doc_path.is_file():
+            intro_html, doc_sections = load_single_doc_sections(doc_path, output_dir)
+            doc_counts[doc.slug] = len(doc_sections)
+            (output_dir / f"{doc.slug}.html").write_text(
+                render_privacy_doc_page(output_dir, doc, intro_html, doc_sections),
+                encoding="utf-8",
+            )
+
     total = sum(guide_counts.values())
     print(f"Built tttclassic.com ({len(GUIDES)} guides, {total} sections) in {output_dir.resolve()}")
     for g in GUIDES:
         print(f"  - {g.slug}.html ({guide_counts[g.slug]} sections)")
+    for d in PRIVACY_DOCS:
+        if d.slug in doc_counts:
+            print(f"  - {d.slug}.html ({doc_counts[d.slug]} sections)")
 
 
 def main() -> None:

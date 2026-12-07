@@ -319,6 +319,8 @@ strong { color: var(--text); }
 }
 
 .guide-intro { padding-bottom: 16px; border-bottom: 1px solid #4e4e4e; box-shadow: 0 1px 0 #7e7e7e; }
+.doc-intro p { margin: 0 0 12px; max-width: 78ch; overflow-wrap: break-word; }
+.doc-intro p:last-child { margin-bottom: 0; }
 .guide-lead { margin: 0 0 12px; color: var(--text-2); font-size: 14.5px; max-width: 70ch; }
 .guide-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .page-search-input { flex: 1; min-width: 180px; max-width: 420px; }
