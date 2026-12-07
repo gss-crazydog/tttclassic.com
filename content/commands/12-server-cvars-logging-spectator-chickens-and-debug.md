@@ -37,7 +37,8 @@
 
 | CVar | Default | Description |
 | --- | --- | --- |
-| **ttt_debug_preventwin** | 0 | Prevent the round from ending (requires **sv_cheats**). |
+| **ttt_debug_preventwin** | 0 | Prevent the round from ending (requires **sv_cheats** or **ttt_debug_actions**). |
+| **ttt_debug_actions** | 0 | Let the test buttons of a test or showcase map (and **ttt_debug_preventwin**) work without **sv_cheats**. Those maps set it in their settings file, which only does so on a listen server. Achievements are off while it is on. |
 | **ttt_infinite_ammo** | 0 | Keep every player's held weapon full, magazine and reserve, so it never needs reloading (requires **sv_cheats**). |
 | **ttt_no_recoil** | 0 | Guns neither kick nor climb the view when fired (requires **sv_cheats**). |
 | **ttt_debug_self_dna_scan** | 0 | Allow the DNA scanner to collect a sample from the local player's own body. |

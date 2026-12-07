@@ -13,6 +13,9 @@
 | **ttt_lan_party_order** | F4 | Open the Traitor Equipment Order dialog, used to set a priority order for LAN Party Mode's auto-buy. Only works while ttt_lan_party_mode is on. |
 | **ttt_version** | - | Print the current TTT Classic version. |
 | **ttt_save_round_report** | - | Save the last round's events to ttt/logs/, like the round report's Save Log button. |
+| **ttt_crosshair_code** | - | Print your crosshair's share code and copy it to the clipboard. |
+| **ttt_crosshair_import** *<code>* | - | Set your crosshair from a TTT, CS2 or CS:GO share code. |
+| **ttt_crosshair_adopt** | - | Take the crosshair of the player you are spectating in first person. |
 | **find** | - | List the console commands and variables whose name or description has the search terms, with their values. Usage: find <terms>. With several terms, each one must match. Descriptions come from the game's docs/cvars.md (the same text as this guide), and server settings are listed even when the server is someone else's. Passwords show as (hidden). Type the name of one to see it. |
 | **ttt_si_status** | - | Print whether Steam Input actions are in use: the connected controllers, whether their Steam configuration binds TTT Classic's actions, the active action set and the last used device. |
 | **snapshot** | - | Take a screenshot. |

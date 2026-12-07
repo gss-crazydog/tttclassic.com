@@ -47,7 +47,7 @@ For random/pooled spawns instead of a fixed weapon or ammo type, see **ttt_rando
 | **weapon_m249** | H.U.G.E-249 |
 | **weapon_handgrenade** | Grenade (Traitor) |
 | **weapon_flashbang** | Flashbang |
-| **weapon_smokegrenade** | Smoke Grenade |
+| **weapon_smokegrenade** | Smoke Grenade (also sold to Traitors) |
 | **weapon_firenade** | Incendiary Grenade |
 | **weapon_decoygrenade** | Decoy Grenade |
 | **weapon_discombobulator** | Discombobulator |

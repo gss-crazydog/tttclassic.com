@@ -27,15 +27,13 @@
 | **ttt_pad_look_sens** | 1 | Look sensitivity of a controller using Steam Input actions, multiplied with **sensitivity**. |
 | **ttt_pad_invert_y** | 0 | Invert the vertical look of a controller using Steam Input actions. |
 | **ttt_hud_show_credits** | 1 | Show your current equipment credits on the HUD status panel (Traitor/Detective only). |
-| **ttt_hud_show_spec_equipment** | 1 | While spectating a detective or a fellow traitor, show icons for the passive equipment (armor, radar, disguise, laser sight) they're carrying. |
+| **ttt_hud_show_spec_equipment** | 1 | While spectating a detective or a fellow traitor, show icons for the passive equipment (armor, blast shield, radar, disguise, laser sight) they're carrying. |
 | **ttt_hud_show_miniscoreboard** | 1 | During a round, show one square per player at the top of the screen. A square stays dark until that player's body is confirmed, then takes their role color. Traitors and spectators also see a lighter square for players who are dead but not found yet. |
 | **ttt_hud_show_stats_disabled** | 1 | Show a notice next to the version in the top left corner while your achievements and stats are not recorded, with the reason (cheats, bots, too few players, the map, or Steam stats not loaded). |
 | **ttt_hud_vote_minimal** | 0 | Show votes in a smaller panel: no map pictures or avatars, smaller rows, and no caller, vote count or key hint lines. |
 | **ttt_hide_avatar** | 0 | Hide your Steam avatar from other players. |
 | **ttt_hud_show_ammo_type** | 1 | Display the ammo type name on the ammo counter bar. |
 | **ttt_hud_map_name_format** | 0 | Display the map filename (e.g. ttt_67th) instead of the friendly map title in the HUD. |
-| **ttt_hud_inset_x** | 0 | Horizontal pixel offset applied to the main HUD panel. Useful for ultrawide or non-standard display layouts. |
-| **ttt_hud_inset_y** | 0 | Vertical pixel offset applied to the main HUD panel. |
 | **ttt_enable_pings** | 1 | Enable the ping marker system. |
 | **ttt_enable_ping_sounds** | 1 | Play a sound when a ping marker is placed. |
 | **ttt_corpse_call_sound** | 1 | Play a sound when someone calls a detective to a body (detectives only). |
@@ -52,3 +50,5 @@
 | **hud_saytext_sound** | 0.5 | Volume of the chat message notification sound. 0 = silent. |
 | **default_fov** | 90 | Default field of view in degrees (range: 1–179). |
 | **zoom_sensitivity_ratio** | 1.2 | Mouse sensitivity multiplier applied while zoomed in (e.g. with the sniper scope). |
+
+HUD insets (**Settings**, **Interface**, **HUD Insets**) move the HUD in from the screen edges by a number of pixels and are kept for each screen resolution in *hud_insets.vdf* in the *ttt* folder. A resolution with no entry of its own uses the pixel values of the largest resolution in the file that is no wider and no taller. Changing them in Settings saves an entry for the current resolution only, so setting both to *0* there turns the inset off for that resolution alone.

@@ -32,7 +32,7 @@ Only the first 1536 bytes are sent, so use a web address for anything longer. Li
 | --- | --- | --- |
 | **ttt_preptime_seconds** | 30 | Duration in seconds of the preparation phase before a round starts. |
 | **ttt_posttime_seconds** | 30 | Duration in seconds of the post-round phase after a round ends. |
-| **ttt_roundtime_minutes** | 10 | Round duration in minutes. Only used when Haste Mode is disabled. When Haste Mode is active, the timer is set by **ttt_haste_starting_minutes** instead. |
+| **ttt_roundtime_minutes** | 10 | Round duration in minutes. Only used when Haste Mode is disabled. When Haste Mode is active, the timer is set by **ttt_haste_starting_minutes** instead. 0 = no time limit, with or without Haste Mode: the round only ends when a side wins, and the HUD shows no timer. |
 | **ttt_idle_limit** | 180 | Seconds of inactivity before a player is moved to spectator. |
 | **ttt_idle_strikes_probation** | 2 | Each move to spectator for idling is a strike, kept by Steam ID until the map changes. At this many strikes the player is on probation: not picked as Traitor or Detective, and a shorter idle limit. Every round played without the idle warning removes a strike. 0 disables probation. |
 | **ttt_idle_probation_rounds** | 2 | Rounds of probation, counting only rounds played without the idle warning. |

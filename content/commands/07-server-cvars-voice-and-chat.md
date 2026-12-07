@@ -8,7 +8,6 @@
 | **ttt_limit_spectator_chat** | 1 | Prevent dead players from using text chat to communicate with living players. Automatically forced on when **ttt_detective_mode** is active. |
 | **ttt_voice_max_distance** | 1024 | Maximum distance (in game units) at which proximity voice chat can be heard. 0 = disable spatial proximity entirely (all voice is heard globally at full volume). |
 | **ttt_voice_max_occ_thickness** | 512 | Maximum cumulative wall/obstacle thickness (in game units) that voice can travel through before being silenced by occlusion. |
-| **ttt_voice_override_map_settings** | 0 | Let **ttt_voice_max_distance**/**ttt_voice_max_occ_thickness** above override a map's own worldspawn **MaxVoiceRange**/**MaxVoiceWallRange** keys. When disabled (default), a map that sets those keys always wins over the settings above. |
 | **ttt_voice_drain** | 0 | Enable voice drain: players have a voice meter that depletes while speaking and recharges while silent. When the meter empties, the player's microphone is cut off until it recharges. |
 | **ttt_voice_drain_normal** | 0.2 | Voice meter drain per game tick for normal players while speaking (requires **ttt_voice_drain** 1). The meter runs from 0 to 1. At 0 the mic is cut off. |
 | **ttt_voice_drain_admin** | 0.05 | Voice meter drain per game tick for admin players while speaking (requires **ttt_voice_drain** 1). Admins deplete their meter more slowly. |

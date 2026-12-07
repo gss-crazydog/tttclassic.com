@@ -5,12 +5,31 @@ This entity is a conditional trigger that fires different outputs based on the r
 **Usage:**
 Add a key with the name of the role you want to filter for (e.g., traitor, detective, jester) and set the value to 1. You can add multiple role keys to allow multiple roles to pass.
 
+| Property | Default | Description |
+| --- | --- | --- |
+| **Players checked** (receive) | Activator only | Whether to check only the activator, or every living player. When checking all living players, each one is checked on their own and is the activator of the output that fires for them. Dead players and spectators are skipped. |
+
+| Value | Description |
+| --- | --- |
+| 0 | Activator only (default) |
+| 1 | All living players |
+
 **Outputs**:
 
 | Output | Description |
 | --- | --- |
 | **On Pass** (OnPass) | This target is fired if the activating player matches one of the specified roles. |
 | **On Fail** (OnFail) | This target is fired if the activating player does not match any of the specified roles. |
+
+---
+
+## Equipment for One Role
+
+With **Players checked** set to all living players, a map can give each role its own equipment when the round starts:
+
+1. Set the worldspawn **Round Start Target** (RoundStart) to the **ttt_logic_role**.
+2. Give the **ttt_logic_role** the role keys (e.g. traitor 1) and **Players checked** 1.
+3. Point **On Pass** at a **game_player_equip** with the **Use Only** spawnflag and the items for that role. Point **On Fail** at another one for everyone else, if they get something too.
 
 ---
 

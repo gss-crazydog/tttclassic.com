@@ -13,11 +13,18 @@
 
 ## Crosshair
 
+Spectating a player in first person shows that player's crosshair (style, color, size, thickness, gap, dot, outline, opacity and dynamic expansion) instead of your own. With the mouse shown, the spectator bar has a **Copy Crosshair** button that copies it into your own settings. Each bot gets a random crosshair when it joins. **ttt_disable_crosshair** 1 still hides it.
+
+Settings > Crosshair has **Copy code** and **Paste code** buttons. A TTT code looks like `TTT-xxxxxx-xxxxxx-xxxxxx`. Paste also takes a CS2 share code (`CS...`, the format since September 2026) or an older CS:GO code (`CSGO-...`). Their gap, length and thickness are scaled from the screen height in the code to yours, and a CS circle, shot feedback or follow-recoil setting comes in as the nearest TTT look.
+
 | CVar | Default | Description |
 | --- | --- | --- |
 | **ttt_disable_crosshair** | 0 | Hide the crosshair completely. |
-| **ttt_dynamic_crosshair** | 1 | Expand the crosshair when moving, jumping, or firing to indicate reduced accuracy. |
-| **ttt_crosshair_style** | 0 | Crosshair shape: **0** = cross, **1** = circle. |
+| **ttt_dynamic_crosshair** | 1 | Expand the crosshair when moving, jumping, or firing to indicate reduced accuracy. **0** = a static crosshair, the same size with every weapon. |
+| **ttt_crosshair_style** | 0 | Crosshair shape: **0** = cross, **1** = circle, **2** = T (a cross without its top arm), **3** = dot, **4** = square, **5** = quadrant (four wedges). |
+| **ttt_crosshair_dot** | 0 | Draw a dot in the center of the crosshair. |
+| **ttt_crosshair_outline** | 0 | Draw a 1 pixel black outline around the crosshair. |
+| **ttt_crosshair_gap** | 0 | Moves the crosshair's lines out (positive) or in (negative) from the center, in pixels (range: -10–40). |
 | **ttt_crosshair_color_enable** | 0 | Use a custom crosshair color instead of the default. |
 | **ttt_crosshair_color_r** | 0 | Red component of the custom crosshair color (0–255). |
 | **ttt_crosshair_color_g** | 255 | Green component of the custom crosshair color (0–255). |

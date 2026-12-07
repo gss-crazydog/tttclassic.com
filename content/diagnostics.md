@@ -44,10 +44,13 @@ Everything the game sends, including crash reports, hang reports and feedback, a
 | `client.map_load.ms` | Time to load a map | `map` |
 | `client.server.joined` | A server was joined | `source`: `host`, `quickplay`, `browser`, `other` |
 | `client.server.left` | A server was left | `reason`: `self`, `dropped`, `version_kick` |
+| `client.map_modified.detected` | A map changed on disk since the game loaded it, so the game left the server before loading it again and asked to restart | `source`: `workshop`, `download` or `game` (the folder the new copy is in) |
+| `client.map_modified.answer` | The answer to that question | `result`: `restart`, `cancel` |
 | `client.quickplay` | Use of Quick Play | `step`: `opened`, `connected`, `failed` |
 | `client.voice.init` | A part of voice chat started or failed, once per run | `stage`, `result` |
 | `client.workshop.download` | A Workshop download finished | `result` (a Steam result code) |
 | `client.workshop.mount` | A Workshop item was mounted | `result`: `ok`, `rejected` |
+| `client.workshop.prefetch` | The map vote chose a map with Workshop items, fetched before the map change | `result`: `download` (something to download), `current` |
 | `client.workshop.upload` | A Workshop upload step finished | `stage`, `result` |
 | `client.hang.recovered_ms` | The game stopped responding for 30 seconds or more and then came back, and for how long | `map` |
 
