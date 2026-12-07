@@ -2,7 +2,7 @@
 
 Effective 2026-11-21.
 
-This policy explains what data TTT Classic (the "Game") can send to its developers, what it does not send, and what you can do about it. "We" and "us" means the TTT Classic developers. You can reach us at gss.crazydog@gmail.com.
+This policy explains what data TTT Classic (the "Game") can send to its developers, what it does not send, and what you can do about it. "We" and "us" means the TTT Classic developers. You can reach us at contact@tttclassic.com.
 
 ## In short
 
@@ -78,7 +78,7 @@ If Discord is running, the Game shows what you are doing on your Discord profile
 
 **Who handles it.** This data is processed for us by [Sentry](https://sentry.io) in the United States. We do not sell it or use it for advertising. We do not store IP addresses with it, although Sentry's servers necessarily see your IP address when receiving it. Sentry records the approximate location it came from, which is the country and sometimes the city.
 
-**Your rights.** Depending on where you live, you may have the right to access, correct or delete your personal data, to withdraw consent, and to complain to your data protection authority. Contact us at gss.crazydog@gmail.com. For a crash report or feedback, include the approximate time you sent it and, for feedback, any email address you gave. This data is not linked to your identity, so without those we may be unable to find yours. Diagnostic data is not linked to you at all, so we are generally unable to find or delete one player's data, but it is deleted after 30 days.
+**Your rights.** Depending on where you live, you may have the right to access, correct or delete your personal data, to withdraw consent, and to complain to your data protection authority. Contact us at contact@tttclassic.com. For a crash report or feedback, include the approximate time you sent it and, for feedback, any email address you gave. This data is not linked to your identity, so without those we may be unable to find yours. Diagnostic data is not linked to you at all, so we are generally unable to find or delete one player's data, but it is deleted after 30 days.
 
 **Children.** The Game is not directed at children under 13, and we do not knowingly collect their personal information.
 
