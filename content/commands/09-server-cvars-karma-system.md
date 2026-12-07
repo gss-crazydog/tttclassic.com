@@ -1,6 +1,6 @@
 # Server CVars: Karma System
 
-*Karma tracks a player's team-damage history. Players who frequently damage or kill teammates accumulate lower karma, which reduces the damage they deal to everyone. This discourages griefing without outright banning players immediately.*
+*Karma tracks a player's team-damage history. Players who frequently damage or kill teammates accumulate lower karma, which reduces the damage they deal to other players. This discourages griefing without outright banning players immediately.*
 
 ---
 
@@ -11,7 +11,7 @@
 1. **Strict mode** (**ttt_karma_strict** 1): drops steeply at low karma. At karma 800 ≈ 78% damage, karma 600 ≈ 40%, karma 450 ≈ 10% minimum.
 2. **Non-strict mode** (**ttt_karma_strict** 0): a gentler curve. At karma 800 ≈ 90%, karma 600 ≈ 60%, karma 450 ≈ 24%.
 
-*The damage factor is always clamped to the range [0.1, 1.0].*
+*The damage factor is always clamped to the range [0.1, 1.0]. It does not apply to damage players do to themselves (their own grenades, C4 or suicide bomb).*
 
 ---
 
