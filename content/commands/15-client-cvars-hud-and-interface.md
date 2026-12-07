@@ -22,6 +22,10 @@
 | **ttt_health_label** | 0 | Show a text label (e.g. "Healthy", "Wounded") on the health bar. |
 | **ttt_hud_show_self** | 0 | Show your own name and avatar icon on the HUD status panel. |
 | **ttt_hud_name_avatars** | 1 | Show players' Steam avatars beside their names: under the crosshair, over their heads, on the spectator bar and on the spectator map. |
+| **ttt_gamepad_text_input** | 1 | Open Steam's on-screen keyboard when a text field gets focus. 1 = on a Steam Deck and in Big Picture, 0 = never. 2 = always ask for it, but Steam refuses outside Big Picture, so that is only for testing. |
+| **ttt_steam_input** | 1 | Use TTT Classic's Steam Input actions when the controller's Steam configuration binds them. 0 = ignore them and use the controller as a plain gamepad. |
+| **ttt_pad_look_sens** | 1 | Look sensitivity of a controller using Steam Input actions, multiplied with **sensitivity**. |
+| **ttt_pad_invert_y** | 0 | Invert the vertical look of a controller using Steam Input actions. |
 | **ttt_hud_show_credits** | 1 | Show your current equipment credits on the HUD status panel (Traitor/Detective only). |
 | **ttt_hud_show_spec_equipment** | 1 | While spectating a detective or a fellow traitor, show icons for the passive equipment (armor, radar, disguise, laser sight) they're carrying. |
 | **ttt_hud_show_miniscoreboard** | 1 | During a round, show one square per player at the top of the screen. A square stays dark until that player's body is confirmed, then takes their role color. Traitors and spectators also see a lighter square for players who are dead but not found yet. |

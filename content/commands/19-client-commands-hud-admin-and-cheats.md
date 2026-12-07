@@ -14,6 +14,7 @@
 | **ttt_version** | - | Print the current TTT Classic version. |
 | **ttt_save_round_report** | - | Save the last round's events to ttt/logs/, like the round report's Save Log button. |
 | **find** | - | List the console commands and variables whose name or description has the search terms, with their values. Usage: find <terms>. With several terms, each one must match. Descriptions come from the game's docs/cvars.md (the same text as this guide), and server settings are listed even when the server is someone else's. Passwords show as (hidden). Type the name of one to see it. |
+| **ttt_si_status** | - | Print whether Steam Input actions are in use: the connected controllers, whether their Steam configuration binds TTT Classic's actions, the active action set and the last used device. |
 | **snapshot** | - | Take a screenshot. |
 
 ---
