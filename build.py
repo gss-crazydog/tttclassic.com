@@ -2,7 +2,7 @@
 """Build the static tttclassic.com website from Markdown sources in content/.
 
 Usage:
-    python build.py [--source content] [--output .]
+    python build.py [--source content] [--output _site]
 
 Zero external dependencies (Python 3.9+ stdlib only).
 """
@@ -14,6 +14,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -929,6 +930,18 @@ def render_home_page(output_dir: Path) -> str:
 
 
 def build_site(source_dir: Path, output_dir: Path) -> None:
+    root_dir = Path(__file__).resolve().parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if output_dir.resolve() != root_dir:
+        for static_dir in ("assets", "images"):
+            src_dir = root_dir / static_dir
+            if src_dir.is_dir():
+                shutil.copytree(src_dir, output_dir / static_dir, dirs_exist_ok=True)
+        for static_file in ("CNAME", ".nojekyll"):
+            src_file = root_dir / static_file
+            if src_file.is_file():
+                shutil.copy2(src_file, output_dir / static_file)
+
     assets_dir = output_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
 
@@ -987,7 +1000,7 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build tttclassic.com static site from Markdown guides.")
     parser.add_argument("--source", type=Path, default=Path("content"), help="Markdown content directory")
-    parser.add_argument("--output", type=Path, default=Path("."), help="Output website directory")
+    parser.add_argument("--output", type=Path, default=Path("_site"), help="Output website directory")
     args = parser.parse_args()
     build_site(args.source, args.output)
 

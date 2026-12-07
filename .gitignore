@@ -1,4 +1,8 @@
 __pycache__/
 *.pyc
+_site/
+/*.html
+assets/search-index.js
+assets/search-index.json
 .DS_Store
 Thumbs.db

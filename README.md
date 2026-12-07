@@ -4,16 +4,17 @@ Official website and documentation for **TTT Classic** (Trouble in Terrorist Tow
 
 ## Structure
 
-- `content/` — Source files for the 5 guides (`commands/`, `mapping/`, `entity_menu/`, `workshop/`, `player_models/`), one numbered file per section.
-- `build.py` — Zero-dependency Python 3 script that compiles `content/` into `index.html`, `guides.html`, the 5 guide pages (`commands.html`, `mapping.html`, `entity_menu.html`, `workshop.html`, `player_models.html`), and `assets/search-index.js`.
-- `assets/` — VGUI2 stylesheet (`style.css`), client script (`site.js`), icons, and generated `search-index.js`.
+- `content/` — Source files for the guides (`commands/`, `dedicated_server/`, `mapping/`, `jack_setup/`, `entity_menu/`, `workshop/`, `player_models/`), one numbered file per section.
+- `build.py` — Zero-dependency Python 3 script that compiles `content/` into `_site/` (HTML pages, `assets/search-index.js`, `assets/search-index.json`, plus static assets).
+- `assets/` — VGUI2 stylesheet (`style.css`), client script (`site.js`), and icons.
 - `images/` — Site screenshots (`images/site/`) and per-guide screenshots (`images/<guide>/`).
 
 ## Updating Guides
 
 1. Edit or add section files under `content/<guide>/`.
-2. Run:
+2. Preview locally (optional):
    ```
    python build.py
    ```
-3. Commit and push to GitHub. GitHub Pages serves the repository root directly (`.nojekyll` and `CNAME` are included).
+   This builds the site into `_site/` (gitignored).
+3. Commit and push to `main`. The `.github/workflows/deploy.yml` GitHub Actions workflow builds the site into `_site/` and deploys only the built output to GitHub Pages.
