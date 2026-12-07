@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 
+SITE_URL = "https://tttclassic.com"
 STEAM_STORE_URL = "https://store.steampowered.com/app/4570530/"
 STEAM_WORKSHOP_URL = "https://steamcommunity.com/app/4570530/workshop/"
 DISCORD_URL = "https://discord.gg/MV4PawNZDn"
@@ -127,7 +128,8 @@ def strip_markdown_to_plain(text: str) -> str:
     s = re.sub(r"```.*?```", " ", text, flags=re.S)
     s = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r" \1 ", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r" \1 ", s)
-    s = re.sub(r"[#*_`~>|]", " ", s)
+    s = re.sub(r"(?<!\w)_+|_+(?!\w)", " ", s)
+    s = re.sub(r"[#*`~>|]", " ", s)
     s = re.sub(r"\s+", " ", s)
     return s.strip()
 
@@ -164,6 +166,14 @@ def is_table_sep(line: str) -> bool:
     return bool(parts) and all(re.match(r"^:?-{3,}:?$", p.strip()) for p in parts)
 
 
+@dataclass
+class IndexEntry:
+    id: str
+    title: str
+    text: str
+    kind: str  # "heading" or "entry"
+
+
 class MarkdownRenderer:
     """Minimal, self-contained GFM-subset Markdown renderer for TTT Classic guides."""
 
@@ -171,12 +181,18 @@ class MarkdownRenderer:
         self.section_id = section_id
         self.output_dir = output_dir
         self._sub_ids: Dict[str, int] = {}
+        self.entries: List[IndexEntry] = []
+        self._heading_texts: List[Tuple[str, str, List[str]]] = []
 
     def _unique_sub_id(self, title: str) -> str:
         base = f"{self.section_id}--{slugify(title)}"
         count = self._sub_ids.get(base, 0) + 1
         self._sub_ids[base] = count
         return base if count == 1 else f"{base}-{count}"
+
+    def _append_heading_text(self, text: str) -> None:
+        if self._heading_texts and text:
+            self._heading_texts[-1][2].append(text)
 
     def render_figure(self, src: str, caption: str) -> str:
         disk = self.output_dir / src
@@ -315,6 +331,7 @@ class MarkdownRenderer:
                 raw_title = hm.group(2).strip()
                 plain = strip_markdown_to_plain(raw_title)
                 sub_id = self._unique_sub_id(plain)
+                self._heading_texts.append((sub_id, plain, []))
                 inner = self.render_inline(raw_title)
                 out.append(
                     f'<h{html_level} id="{sub_id}" class="sub-heading sub-heading--{sub_level}">'
@@ -338,13 +355,44 @@ class MarkdownRenderer:
                     + "".join(f"<th>{self.render_inline(c, allow_br=True)}</th>" for c in header_cells)
                     + "</tr></thead>"
                 )
+                first_col_header = strip_markdown_to_plain(header_cells[0]).lower() if header_cells else ""
                 tbody_rows_html = []
                 for row in body_rows:
-                    tbody_rows_html.append(
-                        "<tr>"
-                        + "".join(f"<td>{self.render_inline(c, allow_br=True)}</td>" for c in row)
-                        + "</tr>"
+                    first_plain = strip_markdown_to_plain(row[0]) if row else ""
+                    is_bare_number = bool(re.fullmatch(r"-?\d+", first_plain))
+                    is_anchorable = bool(first_plain) and not (
+                        is_bare_number and first_col_header in ("value", "digit", "index / hex")
                     )
+                    row_plain_parts = [strip_markdown_to_plain(c) for c in row]
+                    self._append_heading_text(" ".join(p for p in row_plain_parts if p))
+
+                    if is_anchorable:
+                        row_id = self._unique_sub_id(first_plain)
+                        rest_plain = " — ".join(p for p in row_plain_parts[1:] if p and p != "-")
+                        self.entries.append(
+                            IndexEntry(
+                                id=row_id,
+                                title=first_plain,
+                                text=rest_plain,
+                                kind="entry",
+                            )
+                        )
+                        cells_html = []
+                        for idx, c in enumerate(row):
+                            rendered_cell = self.render_inline(c, allow_br=True)
+                            if idx == 0:
+                                rendered_cell += (
+                                    f'<a class="anchor-link row-anchor-link" href="#{row_id}" '
+                                    f'aria-label="Link to {html.escape(first_plain)}">#</a>'
+                                )
+                            cells_html.append(f"<td>{rendered_cell}</td>")
+                        tbody_rows_html.append(f'<tr id="{row_id}" class="anchor-row">{"".join(cells_html)}</tr>')
+                    else:
+                        tbody_rows_html.append(
+                            "<tr>"
+                            + "".join(f"<td>{self.render_inline(c, allow_br=True)}</td>" for c in row)
+                            + "</tr>"
+                        )
                 tbody = f"<tbody>{''.join(tbody_rows_html)}</tbody>" if tbody_rows_html else ""
                 out.append(f'<div class="table-wrap"><table class="guide-table">{thead}{tbody}</table></div>')
                 continue
@@ -356,6 +404,7 @@ class MarkdownRenderer:
                     q_lines.append(re.sub(r"^\s*>\s?", "", lines[i]))
                     i += 1
                 paras = [p.strip() for p in re.split(r"\n{2,}", "\n".join(q_lines)) if p.strip()]
+                self._append_heading_text(" ".join(strip_markdown_to_plain(p) for p in paras))
                 q_html = "".join(
                     f"<p>{self.render_inline(p).replace(chr(10), '<br>')}</p>" for p in paras
                 )
@@ -365,26 +414,32 @@ class MarkdownRenderer:
             # Unordered list
             if re.match(r"^[-*]\s+", stripped):
                 items: List[str] = []
+                plain_items: List[str] = []
                 while i < n and re.match(r"^\s*[-*]\s+", lines[i]):
                     item_txt = re.sub(r"^\s*[-*]\s+", "", lines[i]).strip()
                     i += 1
                     while i < n and lines[i].startswith("  ") and not re.match(r"^\s*[-*]\s+", lines[i]):
                         item_txt += " " + lines[i].strip()
                         i += 1
+                    plain_items.append(strip_markdown_to_plain(item_txt))
                     items.append(f"<li>{self.render_inline(item_txt)}</li>")
+                self._append_heading_text(" ".join(plain_items))
                 out.append(f'<ul class="guide-list">{"".join(items)}</ul>')
                 continue
 
             # Ordered list
             if re.match(r"^\d+\.\s+", stripped):
                 items = []
+                plain_items = []
                 while i < n and re.match(r"^\s*\d+\.\s+", lines[i]):
                     item_txt = re.sub(r"^\s*\d+\.\s+", "", lines[i]).strip()
                     i += 1
                     while i < n and lines[i].startswith("  ") and not re.match(r"^\s*\d+\.\s+", lines[i]):
                         item_txt += " " + lines[i].strip()
                         i += 1
+                    plain_items.append(strip_markdown_to_plain(item_txt))
                     items.append(f"<li>{self.render_inline(item_txt)}</li>")
+                self._append_heading_text(" ".join(plain_items))
                 out.append(f'<ol class="guide-list">{"".join(items)}</ol>')
                 continue
 
@@ -441,8 +496,19 @@ class MarkdownRenderer:
                     break
                 p_lines.append(cur)
                 i += 1
+            self._append_heading_text(strip_markdown_to_plain(" ".join(p_lines)))
             rendered_p = "<br>\n".join(self.render_inline(ln) for ln in p_lines)
             out.append(f"<p>{rendered_p}</p>")
+
+        for sub_id, sub_title, parts in self._heading_texts:
+            self.entries.append(
+                IndexEntry(
+                    id=sub_id,
+                    title=sub_title,
+                    text=" ".join(parts).strip()[:1200],
+                    kind="heading",
+                )
+            )
 
         return "\n".join(out)
 
@@ -454,6 +520,7 @@ class Section:
     filename: str
     html_body: str
     plain_text: str
+    entries: List[IndexEntry]
 
 
 def load_guide_sections(guide: GuideMeta, source_dir: Path, output_dir: Path) -> List[Section]:
@@ -483,19 +550,41 @@ def load_guide_sections(guide: GuideMeta, source_dir: Path, output_dir: Path) ->
                 filename=path.name,
                 html_body=body_html,
                 plain_text=strip_markdown_to_plain(body),
+                entries=renderer.entries,
             )
         )
     return sections
 
 
-def render_head(title: str, description: str) -> str:
+def render_head(
+    title: str,
+    description: str,
+    url_path: str = "",
+    og_title: Optional[str] = None,
+    image_path: str = "assets/logo.png",
+    large_image: bool = False,
+) -> str:
+    safe_title = html.escape(title)
+    safe_og_title = html.escape(og_title or title)
+    safe_desc = html.escape(description)
+    canonical = f"{SITE_URL}/{url_path}" if url_path else f"{SITE_URL}/"
+    image_url = f"{SITE_URL}/{image_path}"
+    card_type = "summary_large_image" if large_image else "summary"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)}</title>
-  <meta name="description" content="{html.escape(description)}">
+  <title>{safe_title}</title>
+  <meta name="description" content="{safe_desc}">
+  <meta name="theme-color" content="#ffc900">
+  <meta property="og:site_name" content="TTT Classic">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{safe_og_title}">
+  <meta property="og:description" content="{safe_desc}">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <meta property="og:image" content="{html.escape(image_url)}">
+  <meta name="twitter:card" content="{card_type}">
   <link rel="icon" href="assets/icon_ttt.png">
   <link rel="stylesheet" href="assets/style.css">
 </head>"""
@@ -574,7 +663,7 @@ def render_guide_page(guide: GuideMeta, sections: List[Section]) -> str:
             f"</section>"
         )
 
-    return f"""{render_head(f"{guide.title} - TTT Classic", guide.description)}
+    return f"""{render_head(f"{guide.title} - TTT Classic", guide.description, url_path=f"{guide.slug}.html", og_title=guide.title)}
 <body class="page-guide" data-guide="{guide.slug}">
 {render_header(active_nav="guides", with_sidebar_toggle=True, brand_sub="Guides")}
 
@@ -631,7 +720,7 @@ def render_guides_hub_page() -> str:
             "</a></li>"
         )
 
-    return f"""{render_head("Guides - TTT Classic", "Documentation for TTT Classic: settings and commands, mapping, the entity menu, the Workshop, and custom player models.")}
+    return f"""{render_head("Guides - TTT Classic", "Documentation for TTT Classic: settings and commands, mapping, the entity menu, the Workshop, and custom player models.", url_path="guides.html", og_title="TTT Classic Guides")}
 <body class="page-index">
 {render_header(active_nav="guides", brand_sub="Guides")}
 
@@ -716,7 +805,7 @@ def render_home_page(output_dir: Path) -> str:
             f"</tr>"
         )
 
-    return f"""{render_head("TTT Classic - Trouble in Terrorist Town for Half-Life", "A faithful demake of Trouble in Terrorist Town rebuilt for Half-Life's GoldSrc engine. Free on Steam with Workshop support, proximity voice, and full mapping tools.")}
+    return f"""{render_head("TTT Classic - Trouble in Terrorist Town for Half-Life", "A faithful demake of Trouble in Terrorist Town rebuilt for Half-Life's GoldSrc engine. Free on Steam with Workshop support, proximity voice, and full mapping tools.", url_path="", image_path="images/site/boat.jpg", large_image=True)}
 <body class="page-home">
 {render_header(active_nav="home")}
 
@@ -852,9 +941,22 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
                     "guideTitle": guide.short_title,
                     "id": sec.id,
                     "title": sec.title,
-                    "text": sec.plain_text[:2000],
+                    "kind": "section",
+                    "text": sec.plain_text[:4000],
                 }
             )
+            for entry in sec.entries:
+                search_index.append(
+                    {
+                        "guide": guide.slug,
+                        "guideTitle": guide.short_title,
+                        "sectionTitle": sec.title,
+                        "id": entry.id,
+                        "title": entry.title,
+                        "kind": entry.kind,
+                        "text": entry.text[:1000],
+                    }
+                )
 
     (output_dir / "guides.html").write_text(
         render_guides_hub_page(), encoding="utf-8"
@@ -862,10 +964,10 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
     (output_dir / "index.html").write_text(
         render_home_page(output_dir), encoding="utf-8"
     )
+    index_json = json.dumps(search_index, ensure_ascii=False, separators=(",", ":"))
+    (assets_dir / "search-index.json").write_text(index_json + "\n", encoding="utf-8")
     (assets_dir / "search-index.js").write_text(
-        "window.TTT_SEARCH_INDEX = "
-        + json.dumps(search_index, ensure_ascii=False, separators=(",", ":"))
-        + ";\n",
+        "window.TTT_SEARCH_INDEX = " + index_json + ";\n",
         encoding="utf-8",
     )
 
