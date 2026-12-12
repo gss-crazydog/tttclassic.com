@@ -21,6 +21,8 @@
 | **ttt_spray_names** | 0 | Show "Spray by NAME" under the crosshair after resting it on a player's spray for a second. |
 | **ttt_health_label** | 0 | Show a text label (e.g. "Healthy", "Wounded") on the health bar. |
 | **ttt_hud_show_self** | 0 | Show your own name and avatar icon on the HUD status panel. |
+| **ttt_hud_callout** | 1 | On maps with named areas, show the name of the area you are in above the role panel. |
+| **ttt_radar_callouts** | 1 | On maps with named areas, show the area name under radar blips, C4 markers and detective calls. |
 | **ttt_hud_name_avatars** | 1 | Show players' Steam avatars beside their names: under the crosshair, over their heads, on the spectator bar and on the spectator map. |
 | **ttt_gamepad_text_input** | 1 | Open Steam's on-screen keyboard when a text field gets focus. 1 = on a Steam Deck and in Big Picture, 0 = never. 2 = always ask for it, but Steam refuses outside Big Picture, so that is only for testing. |
 | **ttt_steam_input** | 1 | Use TTT Classic's Steam Input actions when the controller's Steam configuration binds them. 0 = ignore them and use the controller as a plain gamepad. |

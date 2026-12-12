@@ -18,6 +18,7 @@
 | **ttt_text_falloff_power** | 1.0 | Exponent controlling how text chat legibility falls off with distance beyond the deadzone (**ttt_text_falloff_deadzone**). 1.0 = linear falloff, 2.0 = quadratic (less legible at range). Lower values keep chat legible for longer. |
 | **ttt_text_falloff_min_clarity** | 0.2 | Minimum fraction of characters that remain legible even at maximum chat distance (**ttt_voice_max_distance**). 0 = fully redacted at max range. |
 | **ttt_text_falloff_deadzone** | 400 | Distance (in game units) within which text chat is always fully legible. Falloff only begins being applied beyond this range, up to **ttt_voice_max_distance**. |
+| **ttt_callouts_team_comms** | 1 | On maps with named areas (**ttt_func_callout**), add the area the speaker is in to traitor and detective team chat lines and team voice labels. Public chat and voice never show it. |
 
 ---
 
