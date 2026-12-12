@@ -10,9 +10,9 @@
 | **ttt_print_admins** | No | Print the Steam IDs and names of all currently connected admins. |
 | **ttt_print_adminreport** | No | Print a log of significant game events (kills, role reveals, etc.) from the current map session. |
 | **ttt_print_damagelog** | No | Print the detailed damage event log (requires **ttt_log_damage_for_console** 1). |
-| **ttt_bot_add** | No | Add bots to the server. Usage: **ttt_bot_add** [count \| name]. With no argument it adds one bot with a made up name, with a number it adds that many, otherwise the text is the bot's name. **sv_addbot** does the same. Server console only. Cannot be run from an admin player's client console. |
-| **ttt_bot_kick** | No | Remove a bot. Usage: **ttt_bot_kick** <name \| #userid>. Part of a name is enough when only one bot matches it. Server console only. Cannot be run from an admin player's client console. |
-| **ttt_bot_kickall** | No | Remove every bot. Server console only. Cannot be run from an admin player's client console. |
+| **ttt_bot_add** | No | Add bots to the server. Usage: **ttt_bot_add** [count \| name]. With no argument it adds one bot with a made up name, with a number it adds that many, otherwise the text is the bot's name. It raises **ttt_bot_quota** by the bots added. Server console, or the console of an admin on the server. |
+| **ttt_bot_kick** | No | Remove a bot. Usage: **ttt_bot_kick** <name \| #userid>. Part of a name is enough when only one bot matches it. Server console, or the console of an admin on the server. |
+| **ttt_bot_kickall** | No | Remove every bot and set **ttt_bot_quota** to 0. Server console, or the console of an admin on the server. |
 | **sv_setrole** | Yes | Force a player's role. Usage: **sv_setrole** [userid] [role]. Role names: innocent, traitor, detective. Server console only. Cannot be run from an admin player's client console. |
 | **ttt_gag** | No | Gag a connected player. Usage: **ttt_gag** <nick/#userid> [time] [flags]. Flags: *a* = chat, *b* = voice (default is both). Also usable by admin players from their client console. |
 | **ttt_addgag** | No | Gag a player by SteamID, online or offline. Usage: **ttt_addgag** <authid> [time] [flags]. Flags: *a* = chat, *b* = voice (default is both). Also usable by admin players from their client console. |

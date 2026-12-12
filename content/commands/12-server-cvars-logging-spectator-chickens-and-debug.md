@@ -33,15 +33,30 @@
 
 ## Bots
 
+An admin on the server can show or set any of these from their own console, as **ttt_bot_quota** or **ttt_bot_quota 4**.
+
 | CVar | Default | Description |
 | --- | --- | --- |
 | **ttt_bot_difficulty** | 3 | How good bots are, from 1 (easiest) to 5 (hardest). Harder bots react to a new target faster, flick onto it and aim more accurately. Traitor bots react and aim twice as well as the level says. Each bot also gets four traits when it joins (such as observant, trusting or a good shot), and a harder level gives traits that make it play better. |
-| **ttt_bot_quota** | 0 | How many bots the server keeps, 0 to add and remove them only by hand. Bots only play while at least one person is on the server and not spectating. **ttt_bot_add** and **ttt_bot_kick** change it. During a round a living bot is only removed once it dies or the round ends. |
+| **ttt_bot_quota** | 0 | How many bots the server keeps. Adding a bot raises it and removing one any way (**ttt_bot_kick**, **kick**, the scoreboard, a vote) lowers it, so 0 means no bots and **ttt_bot_kickall** sets it to 0. Bots only play while at least one person is on the server, and a spectator counts unless **ttt_bot_with_spectators** is 0. During a round a living bot is only removed once it dies or the round ends. |
 | **ttt_bot_quota_mode** | fill | *fill* keeps the number of players at **ttt_bot_quota**, so a bot leaves when a person joins and comes back when they leave. *exact* keeps **ttt_bot_quota** bots however many people there are. |
 | **ttt_bot_emulate_ping** | 0 | *1* shows bots on the scoreboard with a ping like the people's instead of BOT. It changes only what is shown. |
-| **ttt_bot_leaving** | 1 | *1* lets a bot that has grown very bored or angry leave after a round, and **ttt_bot_quota** brings in a new one. Only while **ttt_bot_quota** is above 0, so bots added by hand never leave. |
+| **ttt_bot_leaving** | 1 | *1* lets a bot that has grown very bored or angry leave after a round, and **ttt_bot_quota** brings in a new one. |
+| **ttt_bot_rdm** | 0 | *1* lets bots kill someone with no reason now and then, as people sometimes do: when very angry or bored, to get back at whoever killed them last, or more often with the rdmer trait. *0* keeps them to real suspicion. |
 | **ttt_bot_chat** | 1 | *1* lets bots chat now and then (a greeting, "gg", a line when they die), typing for a moment first like a person. |
-| **ttt_bot_chat_language** | english | The language of the bots' chat lines in the server log and in what other bots read, the name of a file *bot_chat/bot_chat_<language>.txt* (english, german, russian and so on). Players see the lines in their own game language. Lines a language does not have are said in English. |
+| **ttt_bot_names_custom** | (empty) | Names for bots, separated by commas (*Alice, Bob, Carol*). A new bot takes one that is free, and generated names are used once they run out. |
+| **ttt_bot_name_prefix** | (empty) | Put in front of every bot name, such as *[BOT]*. |
+| **ttt_bot_names_leet** | 1 | *1* lets generated bot names swap letters for digits now and then. *0* keeps them to plain letters. |
+| **ttt_bot_names_numbers** | 1 | *1* lets generated bot names carry numbers. *0* gives names without digits. |
+| **ttt_bot_playermodel** | (empty) | The player model every bot wears, any folder of *models/player* (*arctic*, *barney*, *zombie*, a custom model, ...). One that does not come with the game is downloaded by everyone who joins. Read when a map loads. Empty lets bots get models like people do (*ttt_playermodel_mode*). |
+| **ttt_bot_with_spectators** | 1 | *1* keeps the bots of **ttt_bot_quota** playing while the only people on the server spectate. *0* removes them until someone plays (during a round, only dead bots leave). |
+| **ttt_bot_traits** | 1 | *1* gives each bot four traits that shape how it plays (aggressive, timid, sniper, chatty and so on). *0* makes every bot play the same plain way. |
+| **ttt_bot_moods** | 1 | *1* lets bots get angry, rattled and bored over a game, which changes their aim, chat and choices. *0* keeps every bot calm, and then no bot leaves on its own. |
+| **ttt_bot_plans** | 1 | *1* lets traitor bots make a plan a few seconds into a round: stalk someone, plant C4, back up a human traitor. |
+| **ttt_bot_plant** | 1 | *1* lets traitor bots buy and plant C4. |
+| **ttt_bot_defuse** | 1 | *1* lets bots defuse C4 they find. |
+| **ttt_bot_health_stations** | 1 | *1* lets bots heal at health stations. |
+| **ttt_bot_noises** | 1 | *1* lets bots go and look into gunshots, screams and other noises they hear. |
 
 ---
 
