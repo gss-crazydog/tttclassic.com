@@ -1,0 +1,8 @@
+introduction
+making-a-skin
+player-colors
+turning-the-colors-off-or-on
+the-info-txt-file
+choosing-your-own-look
+server-defaults
+importing-a-player-model

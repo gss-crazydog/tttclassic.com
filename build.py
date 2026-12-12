@@ -104,9 +104,30 @@ def slugify(text: str) -> str:
     return s.strip("-") or "section"
 
 
-def natural_file_key(path: Path) -> Tuple[int, str]:
-    m = re.match(r"^(\d+)-", path.name)
-    return (int(m.group(1)) if m else 999999, path.name.lower())
+def ordered_section_files(folder: Path) -> List[Path]:
+    """Return a guide's section files in the order listed in its _order.txt."""
+    order_path = folder / "_order.txt"
+    if not order_path.is_file():
+        raise SystemExit(f"error: {order_path} is missing")
+    names = [
+        line.strip()
+        for line in order_path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+    errors: List[str] = []
+    seen: set = set()
+    for name in names:
+        if name in seen:
+            errors.append(f"'{name}' is listed more than once")
+        seen.add(name)
+        if not (folder / f"{name}.md").is_file():
+            errors.append(f"'{name}' is listed but {name}.md does not exist")
+    for path in sorted(folder.glob("*.md")):
+        if path.stem not in seen:
+            errors.append(f"{path.name} is not listed")
+    if errors:
+        raise SystemExit(f"error: {order_path}:\n  " + "\n  ".join(errors))
+    return [folder / f"{name}.md" for name in names]
 
 
 def cache_bust(output_dir: Path, rel_path: str) -> str:
@@ -541,7 +562,7 @@ class Section:
 
 def load_guide_sections(guide: GuideMeta, source_dir: Path, output_dir: Path) -> List[Section]:
     folder = source_dir / guide.slug
-    files = sorted(folder.glob("*.md"), key=natural_file_key)
+    files = ordered_section_files(folder)
     sections: List[Section] = []
     used_ids: Dict[str, int] = {}
 

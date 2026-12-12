@@ -1,0 +1,7 @@
+introduction
+opening-the-workshop-manager
+browsing-subscribing-and-enabling-addons
+managing-your-uploaded-items
+creating-and-uploading-an-item
+content-folder-structure
+requiring-a-workshop-item-on-your-server

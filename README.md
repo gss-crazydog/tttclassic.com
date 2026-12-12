@@ -4,7 +4,7 @@ Official website and documentation for **TTT Classic** (Trouble in Terrorist Tow
 
 ## Structure
 
-- `content/` — Source files for the guides (`commands/`, `dedicated_server/`, `mapping/`, `jack_setup/`, `entity_menu/`, `workshop/`, `player_models/`), one numbered file per section.
+- `content/` — Source files for the guides (`commands/`, `dedicated_server/`, `mapping/`, `jack_setup/`, `entity_menu/`, `workshop/`, `player_models/`), one file per section, ordered by each folder's `_order.txt`.
 - `build.py` — Zero-dependency Python 3 script that compiles `content/` into `_site/` (HTML pages, `assets/search-index.js`, `assets/search-index.json`, plus static assets).
 - `assets/` — VGUI2 stylesheet (`style.css`), client script (`site.js`), and icons.
 - `images/` — Site screenshots (`images/site/`) and per-guide screenshots (`images/<guide>/`).
