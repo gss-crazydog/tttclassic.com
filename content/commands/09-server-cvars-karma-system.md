@@ -43,10 +43,13 @@
 | **ttt_karma_traitorkill_bonus** | 40 | The bonus damage value used when calculating karma gain for killing a traitor. Higher values give a larger karma reward per traitor kill. |
 | **ttt_karma_traitordmg_ratio** | 0.0003 | Reward multiplier per damage point dealt to a traitor. Used for both kill rewards and damage rewards. |
 | **ttt_karma_persist** | 0 | Carry karma values over across map changes. When disabled, karma resets to **ttt_karma_starting** at the start of each map. |
-| **ttt_karma_low_autokick** | 1 | Automatically kick players whose karma falls below **ttt_karma_low_amount**. |
-| **ttt_karma_low_amount** | 450 | Karma threshold below which a player is kicked or banned. |
-| **ttt_karma_low_ban** | 1 | Automatically ban players who are kicked for low karma. |
-| **ttt_karma_low_ban_minutes** | 60 | Length of the karma autokick ban in minutes. 0 = permanent ban. |
+| **ttt_karma_low_punishment** | 2 | What happens to a player whose karma falls to **ttt_karma_low_amount**, checked at the end and start of each round. 0 = nothing, 1 = kick, 2 = ban for **ttt_karma_low_ban_minutes**, 3 = spectate for **ttt_karma_low_spectate_minutes**. A kicked or banned player comes back with their karma reset. |
+| **ttt_karma_low_amount** | 450 | Karma threshold at or below which a player gets the low karma punishment. |
+| **ttt_karma_low_ban_minutes** | 60 | Length of the low karma ban in minutes. 0 = permanent ban. |
+| **ttt_karma_low_spectate_minutes** | 30 | How many minutes a player with low karma must spectate (**ttt_karma_low_punishment** 3). Their own Spectator-only setting is not changed, so once the time is up their karma is reset and they join the game again on their own. The time is kept by Steam ID and keeps running across map changes and while the player is away. A server restart ends it. Admins can end it early with **ttt_karma_unlock**. |
+| **ttt_karma_low_vote** | 0 | Instead of **ttt_karma_low_punishment**, the other players vote to forgive, spectate, kick or ban a player whose karma falls to **ttt_karma_low_amount**. A tie goes to the milder choice. With no votes, or no one to vote, **ttt_karma_low_punishment** applies. A ban by vote lasts **ttt_karma_low_ban_minutes** but is never permanent. Forgiving resets the player's karma. **ttt_karma_low_punishment** 0 turns the vote off too. |
+| **ttt_karma_low_autokick** | 1 | **Deprecated**, use **ttt_karma_low_punishment**. Setting it or **ttt_karma_low_ban** sets **ttt_karma_low_punishment**: autokick 0 gives 0, autokick 1 with ban 0 gives 1, both 1 give 2. |
+| **ttt_karma_low_ban** | 1 | **Deprecated**, use **ttt_karma_low_punishment**. See **ttt_karma_low_autokick**. |
 | **ttt_karma_revenge_enabled** | 1 | Reduce the karma penalty for damaging/killing a teammate who recently attacked you first. |
 | **ttt_karma_revenge_window** | 5 | How many seconds after being attacked by a teammate that hitting back still counts as "revenge" for **ttt_karma_revenge_enabled**. |
 | **ttt_karma_revenge_reduction** | 0.5 | Fraction by which the karma penalty is reduced for a qualifying revenge hit (**0.5** = half penalty, **1** = no penalty). |

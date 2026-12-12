@@ -18,6 +18,7 @@
 | **ttt_addgag** | No | Gag a player by SteamID, online or offline. Usage: **ttt_addgag** <authid> [time] [flags]. Flags: *a* = chat, *b* = voice (default is both). Also usable by admin players from their client console. |
 | **ttt_ungag** | No | Remove a gag. Usage: **ttt_ungag** <nick/#userid/authid>. Also usable by admin players from their client console. |
 | **ttt_idle_reset** | No | Clear a player's idle strikes, probation and spectator lock. Usage: **ttt_idle_reset** <nick/#userid/authid> (works for players who left too). Also usable by admin players from their client console and the scoreboard's right-click menu. |
+| **ttt_karma_unlock** | No | End a player's low karma spectator time (**ttt_karma_low_punishment** 3). Their karma is reset and they join the game again. Usage: **ttt_karma_unlock** <nick/#userid/authid> (works for players who left too). Also usable by admin players from their client console. |
 | **ttt_kick** | No | Kick a connected player. Usage: **ttt_kick** <nick/#userid> [reason]. Also usable by admin players from their client console. |
 | **ttt_ban** | No | Ban and kick a connected player. Usage: **ttt_ban** <nick/#userid> <minutes> [reason]. *0* minutes = permanent. Permanent bans are saved to banned.cfg, timed bans last until the server restarts. Remove a ban with **removeid** <authid>. Also usable by admin players from their client console. |
 | **ttt_vote_cancel** | No | Cancel the running vote. Also usable by admin players from their client console. |

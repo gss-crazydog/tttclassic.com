@@ -35,6 +35,7 @@
 | **ttt_addgag** *<authid> [time] [flags]* | Gag a player by SteamID, online or offline. Flags: *a* = chat, *b* = voice (default is both). (admin only) |
 | **ttt_ungag** *<nick/#userid/authid>* | Remove a gag. (admin only) |
 | **ttt_idle_reset** *<nick/#userid/authid>* | Clear a player's idle strikes, probation and spectator lock. Also in the scoreboard's right-click menu as "Clear idle strikes". (admin only) |
+| **ttt_karma_unlock** *<nick/#userid/authid>* | End a player's low karma spectator time, with their karma reset. (admin only) |
 | **ttt_kick** *<nick/#userid> [reason]* | Kick a connected player. (admin only) |
 | **ttt_ban** *<nick/#userid> <minutes> [reason]* | Ban and kick a connected player. *0* minutes = permanent. (admin only) |
 | **ttt_vote_cancel** | Cancel the running vote. (admin only) |
