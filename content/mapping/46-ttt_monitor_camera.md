@@ -13,6 +13,7 @@ Each camera a player can see a monitor of is an extra render of the scene on the
 | **Field of View** (fov) | 90 | Horizontal, in degrees. It cannot be wider than the player's own, and while the player zooms in the picture holds still. |
 | **Resolution** (resolution) | 256 | Height of the picture in pixels. The width follows the shape of the monitor's screen. |
 | **Effect** (effect) | None | A look for the picture, see below. |
+| **Parent Entity** (parent) | - | Unlike other parented entities, the camera does not have to sit on the parent's origin, so it can be placed at a lens. |
 
 **Effect** (effect) values:
 
