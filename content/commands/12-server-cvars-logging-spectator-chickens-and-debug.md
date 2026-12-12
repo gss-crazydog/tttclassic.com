@@ -31,6 +31,20 @@
 
 ---
 
+## Bots
+
+| CVar | Default | Description |
+| --- | --- | --- |
+| **ttt_bot_difficulty** | 3 | How good bots are, from 1 (easiest) to 5 (hardest). Harder bots react to a new target faster, flick onto it and aim more accurately. Traitor bots react and aim twice as well as the level says. Each bot also gets four traits when it joins (such as observant, trusting or a good shot), and a harder level gives traits that make it play better. |
+| **ttt_bot_quota** | 0 | How many bots the server keeps, 0 to add and remove them only by hand. Bots only play while at least one person is on the server and not spectating. **ttt_bot_add** and **ttt_bot_kick** change it. During a round a living bot is only removed once it dies or the round ends. |
+| **ttt_bot_quota_mode** | fill | *fill* keeps the number of players at **ttt_bot_quota**, so a bot leaves when a person joins and comes back when they leave. *exact* keeps **ttt_bot_quota** bots however many people there are. |
+| **ttt_bot_emulate_ping** | 0 | *1* shows bots on the scoreboard with a ping like the people's instead of BOT. It changes only what is shown. |
+| **ttt_bot_leaving** | 1 | *1* lets a bot that has grown very bored or angry leave after a round, and **ttt_bot_quota** brings in a new one. Only while **ttt_bot_quota** is above 0, so bots added by hand never leave. |
+| **ttt_bot_chat** | 1 | *1* lets bots chat now and then (a greeting, "gg", a line when they die), typing for a moment first like a person. |
+| **ttt_bot_chat_language** | english | The language of the bots' chat lines in the server log and in what other bots read, the name of a file *bot_chat/bot_chat_<language>.txt* (english, german, russian and so on). Players see the lines in their own game language. Lines a language does not have are said in English. |
+
+---
+
 ## Debug CVars
 
 *These require **sv_cheats** 1.*
