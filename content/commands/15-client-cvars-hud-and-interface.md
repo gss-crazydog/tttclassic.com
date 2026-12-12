@@ -30,7 +30,7 @@
 | **ttt_pad_invert_y** | 0 | Invert the vertical look of a controller using Steam Input actions. |
 | **ttt_hud_show_credits** | 1 | Show your current equipment credits on the HUD status panel (Traitor/Detective only). |
 | **ttt_hud_show_spec_equipment** | 1 | While spectating a detective or a fellow traitor, show icons for the passive equipment (armor, blast shield, radar, disguise, laser sight) they're carrying. |
-| **ttt_hud_show_miniscoreboard** | 1 | During a round, show one square per player at the top of the screen. A square stays dark until that player's body is confirmed, then takes their role color. Traitors and spectators also see a lighter square for players who are dead but not found yet. |
+| **ttt_hud_show_miniscoreboard** | 1 | During a round, show one square per player at the top of the screen. A square stays dark until that player's body is confirmed, then takes their role color. Traitors and spectators also see a lighter square for players who are dead but not found yet. The square of a player you tag Missing on the scoreboard is crossed out until you know they are dead. |
 | **ttt_hud_show_stats_disabled** | 1 | Show a notice next to the version in the top left corner while your achievements and stats are not recorded, with the reason (cheats, bots, too few players, the map, or Steam stats not loaded). |
 | **ttt_hud_vote_minimal** | 0 | Show votes in a smaller panel: no map pictures or avatars, smaller rows, and no caller, vote count or key hint lines. |
 | **ttt_hide_avatar** | 0 | Hide your Steam avatar from other players. |
