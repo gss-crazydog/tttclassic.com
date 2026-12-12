@@ -4,9 +4,9 @@
 
 | Command | sv_cheats | Description |
 | --- | --- | --- |
-| **ttt_version** | No | Print the current TTT Classic version. |
+| **ttt_version** | No | Print the current TTT Classic version, the contract version, and whether the map's bot navmesh is loaded. |
 | **ttt_restartround** | Yes | Force the current round to end and restart. |
-| **ttt_print_roles** | No | Print the current role of every connected player to the console. |
+| **ttt_print_roles** | No | Print the current role of every connected player to the console, with whether they are a bot, alive, their karma and their credits. |
 | **ttt_print_admins** | No | Print the Steam IDs and names of all currently connected admins. |
 | **ttt_print_adminreport** | No | Print a log of significant game events (kills, role reveals, etc.) from the current map session. |
 | **ttt_print_damagelog** | No | Print the detailed damage event log (requires **ttt_log_damage_for_console** 1). |
@@ -26,7 +26,7 @@
 | **ttt_vote_map** | No | Start a yes/no vote on changing to one map now. Usage: ttt_vote_map <map>. Also usable by admin players from their client console. |
 | **ttt_teleport** | No | Teleport a living player to a world coordinate. Usage: **ttt_teleport** <nick/#userid> <x> <y> <z>. Admin players can also run it from their client console without coordinates to bring the player to a clear spot next to themselves. |
 | **ttt_slay** | No | Kill a living player, as if they had used kill. Usage: **ttt_slay** <nick/#userid> [reason]. Everyone is told who did it. |
-| **ttt_give** | Yes | Give a living player or bot an item, as if they had bought it. Usage: **ttt_give** <nick/#userid/me> <item>. The item is a shop item's name (knife, radar, disguiser, lasersight), its class name, or any weapon_/item_/ammo_ class name. |
+| **ttt_give** | Yes | Give a living player or bot an item, as if they had bought it. Usage: **ttt_give** <nick/#userid/me/all/bots> <item>. *all* gives it to every living player, *bots* to every living bot. The item is a shop item's name (knife, radar, disguiser, lasersight), its class name, or any weapon_/item_/ammo_ class name. |
 | **ttt_reveal_traitors** | No | Reveal the traitors to the dead and spectators, as the reveal vote does. Also usable by admin players from their client console. |
 | **ttt_reveal_traitors_admins** | No | Privately reveal the traitors to dead and spectating admins only, without notifying anyone else. Also usable by admin players from their client console. |
 | **ttt_workshop_redownload** | No | Force the dedicated server to re-download and re-mount every addon listed in ttt_workshop/addons.txt, regardless of whether Steam thinks an update is needed. The server also checks these addons for updates automatically on every mapchange, so this is normally only needed to force an update outside of a mapchange. Server console only. Cannot be run from an admin player's client console. |

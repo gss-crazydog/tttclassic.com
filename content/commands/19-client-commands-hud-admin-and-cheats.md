@@ -11,7 +11,7 @@
 | **ttt_tutorial** | F1 | Open the tutorial dialog. |
 | **ttt_lan_party_help** | F3 | Open the LAN Party Mode help dialog. Only works while ttt_lan_party_mode is on. |
 | **ttt_lan_party_order** | F4 | Open the Traitor Equipment Order dialog, used to set a priority order for LAN Party Mode's auto-buy. Only works while ttt_lan_party_mode is on. |
-| **ttt_version** | - | Print the current TTT Classic version. |
+| **ttt_version** | - | Print the current TTT Classic version, the contract version, and whether the map's bot navmesh is loaded. |
 | **ttt_save_round_report** | - | Save the last round's events to ttt/logs/, like the round report's Save Log button. |
 | **ttt_crosshair_code** | - | Print your crosshair's share code and copy it to the clipboard. |
 | **ttt_crosshair_import** *<code>* | - | Set your crosshair from a TTT, CS2 or CS:GO share code. |
@@ -27,7 +27,7 @@
 | Command | Description |
 | --- | --- |
 | **ttt_restartround** | Force the current round to restart. (admin or sv_cheats) |
-| **ttt_print_roles** | Print every connected player's current role to console. (admin only) |
+| **ttt_print_roles** | Print every connected player's current role to console, with whether they are a bot, alive, their karma and their credits. (admin only) |
 | **ttt_print_admins** | Print all currently connected admins and their Steam IDs. (admin only) |
 | **ttt_print_adminreport** | Print the game event log for the current session. (admin only) |
 | **ttt_print_damagelog** | Print the detailed damage log (admin only. Requires **ttt_log_damage_for_console** 1). |
@@ -58,11 +58,11 @@
 | **ttt_force_traitor** | Set your own role to Traitor. |
 | **ttt_force_detective** | Set your own role to Detective. |
 | **ttt_cheat_credits** | Give yourself 10 equipment credits. |
-| **ttt_give** *<nick/#userid/me> <item>* | Give a living player, bot or yourself (me) an item as if bought: a shop item's name (knife, radar, disguiser, lasersight), its class name, or any weapon_/item_/ammo_ class name. |
+| **ttt_give** *<nick/#userid/me/all/bots> <item>* | Give a living player, bot, yourself (me), every living player (all) or every living bot (bots) an item as if bought: a shop item's name (knife, radar, disguiser, lasersight), its class name, or any weapon_/item_/ammo_ class name. |
 | **ttt_noclip** | Toggle noclip flight mode. |
 | **ttt_godmode** | Toggle invincibility. |
 | **getpos** | Print your position and view angles as a setpos ...;setang ... line you can paste back into the console (useful for map development). |
-| **setpos *x y z*** | Teleport to a specific world coordinate. |
+| **setpos *x y z*** | Teleport to a specific world coordinate. A spectator following someone is switched to free look there. |
 | **setang *pitch yaw [roll]*** | Turn your view to these angles (pitch is positive looking down). |
 | **setpos_player *nick/#userid x y z*** | Teleport another player to a specific world coordinate. |
 | **savepos** | Save your current position, view angles, and crouch state for gotopos and gotopos_player. |
