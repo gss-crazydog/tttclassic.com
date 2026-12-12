@@ -1,6 +1,6 @@
 # monstermaker
 
-A point entity that spawns monsters. TTT extends the standard monstermaker (Monster Type, Number of Monsters, Frequency, Max live children, and its stock spawnflags) with six additional keyvalues and two additional spawnflags.
+A point entity that spawns monsters. TTT extends the standard monstermaker (Monster Type, Number of Monsters, Frequency, Max live children, and its stock spawnflags) with seven additional keyvalues and two additional spawnflags.
 
 **Keyvalues**:
 
@@ -10,6 +10,7 @@ A point entity that spawns monsters. TTT extends the standard monstermaker (Mons
 | **Children's Damage Scale** (childdamagescale) | 1 | Multiplies all damage dealt by each spawned monster. |
 | **Children's Speed Scale** (childspeedscale) | 1 | Speed Scale given to each spawned monster: its animations play this much faster, so it moves and attacks faster. |
 | **Children Hunt Players** (childhunt) | No | Hunt Players given to each spawned monster: with no enemy in sight it goes after the nearest living player wherever they are. |
+| **Children's Nicknames** (childnickname) | - | Nicknames given to the spawned monsters, separated by semicolons (Steve;Bob;Alice), shown in body search and the round report when one kills someone. Each monster takes the next name, and the list starts over when it runs out. See the Monster Nicknames section. |
 | **Children's TriggerTarget** (TriggerTarget) | - | Given to each spawned monster: the event it triggers when the Children's Trigger Condition is met. Each monster triggers it once. |
 | **Children's Trigger Condition** (TriggerCondition) | No Trigger | Given to each spawned monster: the condition under which it triggers its TriggerTarget, the same choices as on any monster. Use Death to fire a target each time one of them dies. |
 

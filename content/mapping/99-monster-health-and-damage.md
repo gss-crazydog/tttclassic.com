@@ -17,3 +17,17 @@ Every monster and turret (all **monster_*** entities, including **monster_turret
 - Damage Scale covers melee, bullets, projectiles, and special attacks, including turret bullets. It does not change how often a monster attacks, and it does not change damage players deal to monsters.
 - Speed Scale works through the animation: a monster moves at the speed its walk or run animation covers ground, and its melee attacks land on animation events, so both speed up together. Scripted sequences still play at normal speed, and how fast it turns does not change.
 - Any monster that cannot reach its enemy (on a roof, or out of reach) lets it go for five seconds and takes another enemy it can see, or stands its ground (a hunting monster wanders off instead), then tries again.
+
+## Monster Nicknames
+
+A monster can have a name that players see when it kills someone.
+
+| Where | Property | Description |
+| --- | --- | --- |
+| Any monster or turret | **Nickname** (nickname) | The monster's name in body search and the round report. Empty means none. |
+| **monstermaker** | **Children's Nicknames** (childnickname) | Nicknames for the spawned monsters, separated by semicolons (Steve;Bob;Alice). Each monster takes the next name, and the list starts over when it runs out, also at a round restart. One name gives every monster that name. |
+
+- Body search of its victim reads "It appears Steve the Headcrab killed them." instead of "It appears a Headcrab killed them."
+- The round report names it the same way: "Alice was stabbed by Steve the Headcrab" instead of "by a Headcrab". For a monster of a trap (a monstermaker named by a **ttt_damageowner**), the nickname takes the place of the trap's name in the line, beside the player who owns the trap.
+- A kill by a monster's projectile (an alien grunt's hornet) names the monster that fired it.
+- A nickname is cut to 31 bytes (fewer letters for accented or non-Latin text).
