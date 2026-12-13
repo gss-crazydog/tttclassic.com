@@ -65,6 +65,7 @@ ttt_ignite
 point_hurt
 point_push
 func_object_clip
+func_player_clip
 ttt_ceasefire
 stock-half-life-entities-modified-by-ttt
 worldspawn
