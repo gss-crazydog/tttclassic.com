@@ -98,6 +98,7 @@ game_player_equip
 monster_terrorist
 env_model
 monster-health-and-damage
+monster_custom
 multiple-skies
 light_environment
 trigger_changelevel

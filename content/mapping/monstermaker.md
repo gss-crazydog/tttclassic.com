@@ -2,6 +2,8 @@
 
 A point entity that spawns monsters. TTT extends the standard monstermaker (Monster Type, Number of Monsters, Frequency, Max live children, and its stock spawnflags) with seven additional keyvalues and two additional spawnflags.
 
+Its Monster Type can also name a custom monster definition (scripts/monsters/<name>.vdf), see the Custom Monsters section.
+
 **Keyvalues**:
 
 | Property | Default | Description |
