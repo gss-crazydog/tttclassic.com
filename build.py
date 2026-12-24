@@ -1176,9 +1176,10 @@ def build_site(source_dir: Path, output_dir: Path) -> None:
 
 
 def main() -> None:
+    root_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Build tttclassic.com static site from Markdown guides.")
-    parser.add_argument("--source", type=Path, default=Path("content"), help="Markdown content directory")
-    parser.add_argument("--output", type=Path, default=Path("_site"), help="Output website directory")
+    parser.add_argument("--source", type=Path, default=root_dir / "content", help="Markdown content directory")
+    parser.add_argument("--output", type=Path, default=root_dir / "_site", help="Output website directory")
     args = parser.parse_args()
     build_site(args.source, args.output)
 
