@@ -30,3 +30,5 @@
 | **ttt_reveal_traitors** | No | Reveal the traitors to the dead and spectators, as the reveal vote does. Also usable by admin players from their client console. |
 | **ttt_reveal_traitors_admins** | No | Privately reveal the traitors to dead and spectating admins only, without notifying anyone else. Also usable by admin players from their client console. |
 | **ttt_workshop_redownload** | No | Force the dedicated server to re-download and re-mount every addon listed in ttt_workshop/addons.txt, regardless of whether Steam thinks an update is needed. The server also checks these addons for updates automatically on every mapchange, so this is normally only needed to force an update outside of a mapchange. Server console only. Cannot be run from an admin player's client console. |
+| **ttt_lua_check** | No | Check a Lua script in scripts/weapons, scripts/equipment or scripts/maps and list its mistakes, without loading it. Usage: **ttt_lua_check** <script>, the file name without .lua. Server console only. |
+| **ttt_lua_reload** | Yes | Load every changed Lua script again now. Only on a listen server with **ttt_lua_dev** 1. |

@@ -30,6 +30,7 @@
 | **ttt_equipswitch** | V | Switch to the active equipment item. If already holding it, switches back to the previous weapon. |
 | **ttt_unarmed** | H | Switch to the holstered (fists/unarmed) slot. |
 | **ttt_toggle_laser** | L | Toggle the Laser Sight equipment item on or off (requires Laser Sight equipment). |
+| **ttt_use_equipment [class name]** | N | Use a passive item that has something to turn on, from a Lua script. With several of them a menu asks which one. With a class name it uses that one, e.g. bind "j" "ttt_use_equipment equip_goggles". |
 | **ttt_quickslot *slot*** | - | Switch directly to weapon slot number slot. If already on that slot, switches back to the last used weapon. |
 | **drop_weapon** | G | Drop the currently held weapon onto the ground. |
 | **drop_ammo** | Z | Drop a box of ammo for the current weapon. |

@@ -6,6 +6,7 @@ entity-parenting
 map-specific-content-files
 weapons-ammo-and-item-spawning
 ttt_random_weapon
+ttt_lua_weapon
 ttt_random_ammo
 traitor-and-role-logic
 ttt_traitor_button
@@ -62,6 +63,7 @@ env_state
 point_teleport
 ttt_force_drop
 ttt_ignite
+ttt_script
 point_hurt
 point_push
 func_object_clip
