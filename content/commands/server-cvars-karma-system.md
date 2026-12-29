@@ -57,4 +57,3 @@
 | **ttt_karma_fire_catch_window** | 2.5 | Seconds after a firenade/C4 fire ignites during which a teammate found in its blast footprint is marked "caught" (fully karma-penalized). Teammates who enter after this window has closed take no karma-penalized fire damage. |
 | **ttt_karma_fire_decay_fraction** | 1.0 | Fraction of a fire's remaining lifetime (from the moment a teammate is caught) over which their karma penalty decays to zero. **1.0** = decays across the fire's full remaining life. Lower values decay faster (more forgiving), higher values decay slower. |
 | **ttt_karma_fire_kill_min_penalty** | 0.5 | Minimum fraction of the normal kill penalty that always applies to a friendly-fire kill via fire, once the victim was ever caught. Prevents fire kills from becoming fully karma-free just because decay ran its course. |
-| **ttt_karma_debugspam** | 0 | Print verbose karma calculation details to the server console for every karma event. |
