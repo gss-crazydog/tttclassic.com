@@ -28,10 +28,11 @@ Standard sliding and rotating doors. Both share the same Door base class in the 
 | **(DEPRECATED) Target** (target) | - | Deprecated, use Fire on Open instead. |
 | **(DEPRECATED) Fire on Close** (netname) | - | Deprecated, use Fire on Close instead. |
 
-**Spawnflags**: Three new flags alongside the stock set:
+**Spawnflags**: Four new flags alongside the stock set:
 
 | Value | Default | Description |
 | --- | --- | --- |
 | **1024** (Don't Reverse When Blocked) | Off | Normally a blocked door reverses direction on the next touch. This flag disables that, so a blocked door will continue trying to reach it's destination, pushing and damaging entities (if damage is nonzero). |
 | **4096** (Interruptible) | Off | Being used while it moves turns the door back, instead of doing nothing until it stops. Used on it only turns back to open, used off only to close, so a plate that opens the door when stepped on can close it again when stepped off early. |
+| **8192** (Opens On Touch When Named) | Off | A door with a Name normally opens only when triggered. With this flag it also opens for a player who walks into it, for example a door named for the glass in it (see **func_breakable**). Doors that share the Name open together. |
 | **8388608** (Require Line of Sight) | Off | Requires the player to have a clear line of sight to +use this entity. Off by default, so this entity can normally be +used through walls or other blocking geometry. |
