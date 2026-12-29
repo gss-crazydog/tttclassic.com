@@ -5,4 +5,5 @@ turning-the-colors-off-or-on
 the-info-txt-file
 choosing-your-own-look
 server-defaults
+model-pool
 importing-a-player-model

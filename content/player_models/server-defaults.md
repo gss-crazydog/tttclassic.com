@@ -1,6 +1,6 @@
 # Server Defaults
 
-Each round every player wears one of the four built-in models (arctic, guerilla, leet and terror), picked at random. A server can have each of them drawn as another model, with a skin, or both, for every player:
+Each round every player wears one of the four built-in models (arctic, guerilla, leet and terror), picked at random, unless the server lists other models in its model pool (see the Model Pool section). A server can have each of them drawn as another model, with a skin, or both, for every player:
 
 ```
 ttt_default_model_arctic "mymodel"
