@@ -78,6 +78,12 @@ GUIDES: List[GuideMeta] = [
         short_title="Player Models & Skins",
         description="Create custom skins, configure info.txt and player colors, set server defaults, and import player models.",
     ),
+    GuideMeta(
+        slug="lua_weapons",
+        title="TTT Classic Lua Weapons",
+        short_title="Lua Weapons",
+        description="Make your own weapons with a Lua script: the definition, hooks, projectiles, damage, effects, and Workshop publishing.",
+    ),
 ]
 
 GUIDE_BY_FILE: Dict[str, GuideMeta] = {f"{g.slug}.html": g for g in GUIDES}
