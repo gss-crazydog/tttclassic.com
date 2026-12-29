@@ -53,5 +53,7 @@
 | **scan** | - | Trigger a manual DNA scanner scan (requires DNA Scanner equipment). |
 | **toggleduck** | - | Toggle ducking state. |
 | **ttt_callvote** *<gag\|ungag\|kick\|ban> <nick/#userid> ...* or *cvar <setting> [value]* | - | Call a vote to gag, ungag, kick or ban a player, or to change a server setting (see Voting on Settings in the Votes section). Reasons for kick/ban: 1 random killing, 2 ghosting, 3 mic or chat spam, 4 AFK, 5 other. Also in the scoreboard's right-click menu as "Vote to Gag", "Vote to Ungag", "Vote to Kick" and "Vote to Ban". |
+| **ttt_votecvar_list** | - | Used by Player Tools to ask for the settings players can vote on. |
 | **ttt_nominate** *[map]* | - | Nominate a map for the map vote. Part of a name opens the nominate dialog filtered to it, no name opens it with every map. Typing a map's name in chat does the same. |
 | **ttt_rtv** | - | Rock the vote, like typing *rtv* in chat. |
+| **ttt_nominate_list** *<page> [filter]* | - | Used by the nominate dialog to ask for a page of the map list. |
