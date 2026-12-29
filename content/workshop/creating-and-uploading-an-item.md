@@ -11,7 +11,7 @@ The **Create** tab is used both to publish a brand-new item and to update one yo
 | **Title** | Required. |
 | **Description** | Shown on the item's Workshop page. Optional, but strongly recommended. |
 | **Preview Image** | Required for a brand-new item. A .png or .jpg file no larger than 1 MB. 640x360 is an ideal size. When updating an already-published item, the existing preview will be used. |
-| **Tags** | Check as many as apply: Background, Entity File, Item, Map, Player Model, Player Skin, Sound, Spray, UI, Weapon. |
+| **Tags** | Check as many as apply: Background, Detective, Entity File, Equipment, Item, Map, Player Model, Player Skin, Sound, Spray, Traitor, UI, Weapon. Detective and Traitor mark what those roles can buy. |
 | **Visibility** | Public, Friends Only, Hidden, or Unlisted. Defaults to Hidden so you can review before making an item public. |
 | **Content Folder** | Required. The folder containing the files to publish. See the Content Folder Structure section for what's allowed inside it. |
 | **Changelog** | Only shown once an item already exists, so on updates rather than on the very first upload. Describe what changed in this version. |

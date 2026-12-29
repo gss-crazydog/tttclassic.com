@@ -8,7 +8,7 @@ Every item you're subscribed to on Steam shows up here automatically, with a pre
 
 **Search** filters the list as you type, matching against an item's title, description, and author name.
 
-**All Tags** narrows the list down to a single content type (*Map*, *Player Model*, *Player Skin*, *Weapon*, *Item*, *Sound*, *Spray*, *UI*, *Entity File*, or *Background*).
+**All Tags** narrows the list down to a single content type (*Map*, *Player Model*, *Player Skin*, *Weapon*, *Item*, *Equipment*, *Detective*, *Traitor*, *Sound*, *Spray*, *UI*, *Entity File*, or *Background*).
 
 **Refresh** re-queries Steam for your current subscriptions, in case anything changed outside the dialog, such as subscribing from the Steam website.
 
