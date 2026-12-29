@@ -102,6 +102,8 @@ On/off settings take 0 or 1 (on/off, yes/no and true/false work too).
 | **ttt_credits_traitor_starting** | 0 to 10 | |
 | **ttt_player_collision**, **ttt_corpse_carrying**, **ttt_weapon_carrying**, **ttt_telefrag**, **ttt_enable_backstabs**, **ttt_dying_shot**, **ttt_newton_self_push**, **ttt_burn_kills_burn_bodies**, **ttt_smoke_gameplay_effects**, **ttt_no_nade_throw_during_prep**, **ttt_ironsights_enabled** | on/off | |
 | **ttt_damage_multiplier** | 0.25 to 4 | |
+| **ttt_damage_knockback**, **ttt_damage_aimpunch** | 0 to 5 | |
+| **ttt_damage_slowdown** | 0 to 2 | |
 | **ttt_crowbar_pushforce** | 0 to 2000 | |
 | **ttt_jump_spread_scale** | 0 to 20 | |
 | **ttt_killer_dna_range** | 0 to 2000 | |
