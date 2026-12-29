@@ -7,6 +7,7 @@ server-cvars-pings-forensics-and-hud
 server-cvars-voice-and-chat
 server-cvars-equipment-credits
 server-cvars-karma-system
+server-cvars-gags-kicks-and-bans
 server-cvars-votes
 server-cvars-map-vote
 server-cvars-logging-spectator-chickens-and-debug
