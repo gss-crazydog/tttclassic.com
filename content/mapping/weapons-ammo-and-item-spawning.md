@@ -72,7 +72,7 @@ For random/pooled spawns instead of a fixed weapon or ammo type, see **ttt_rando
 | **ammo_9mmclip** | 9mm Ammo |
 | **ammo_smg** | SMG Ammo |
 | **ammo_buckshot** | Shotgun Ammo |
-| **ammo_357** | Deagle Ammo |
+| **ammo_357** | Heavy Ammo |
 | **ammo_762** | Rifle Ammo |
 
 None of these classnames have any keyvalues beyond the shared Spawnflags above. Their appearance and behavior are fixed by the classname itself. For a spawner that picks its item randomly at runtime, use **ttt_random_weapon** or **ttt_random_ammo** instead.
