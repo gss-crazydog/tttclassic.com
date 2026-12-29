@@ -1,6 +1,6 @@
 # TTT Classic Privacy Policy
 
-Effective 2026-11-21.
+Effective 2026-12-15.
 
 This policy explains what data TTT Classic (the "Game") can send to its developers, what it does not send, and what you can do about it. "We" and "us" means the TTT Classic developers. You can reach us at contact@tttclassic.com.
 
@@ -18,13 +18,13 @@ When the Game crashes, it asks whether to send a report. If you choose No, nothi
 
 **What a report contains.** A crash report includes a minidump, which is a snapshot of part of the Game's memory at the moment of the crash, plus technical details such as the Game version, your operating system and the modules loaded in the Game, and the Game's state listed under [State sent with everything](#state-sent-with-everything). We do not deliberately include your name or Steam ID, but memory contents can sometimes include personal information, such as the names and chat of players on the server you were on.
 
-A report from the Game also contains the last part of the console log, about 32 KB, with names, Steam IDs and IP addresses removed, and a list of what the Game did shortly before the crash: joining, loading and leaving maps, round phase changes, and which menus and dialogs opened and closed. The log can show chat.
+A report from the Game also contains the last part of the console log, about 32 KB, with names, Steam IDs and IP addresses removed, and a list of what the Game did shortly before the crash: joining, loading and leaving maps, round phase changes, which menus and dialogs opened and closed, and, if you were hosting, when the server's voice chat connection started, stopped or restarted. The log can show chat.
 
 **How long we keep it.** The minidump is deleted as soon as it has been processed into a crash event. We keep the crash event for 30 days, then it is deleted.
 
 ## Diagnostic data
 
-The Game asks once whether you want to send diagnostic data. It is off unless you say yes. You can change your answer at any time in TTT Settings, under Interface (the console variable `ttt_diagnostics`), and the change takes effect immediately.
+The Game asks once whether you want to send diagnostic data. It is off unless you say yes. You can change your answer at any time in Options, under Interface (the console variable `ttt_diagnostics`), and the change takes effect immediately.
 
 **What it contains.**
 
@@ -63,7 +63,7 @@ Crash reports, diagnostic data and feedback all include:
 
 A server operator can choose to send data from their dedicated server. A player who hosts a game from the Game itself sends server diagnostic data if they turned diagnostic data on.
 
-- **Server crash reports** from a dedicated server include part of the server's memory, which can contain the names, Steam IDs, IP addresses and chat of connected players, and a list of the maps and round phases shortly before the crash.
+- **Server crash reports** from a dedicated server include part of the server's memory, which can contain the names, Steam IDs, IP addresses and chat of connected players, and a list of the maps, round phases and voice chat connection starts and stops shortly before the crash.
 - **Server diagnostic data** contains the server's performance and totals such as the number of players, rounds, votes and purchases, and no player's identity.
 
 Other players on that server are not asked in either case. Ask the server's operator about its settings.
