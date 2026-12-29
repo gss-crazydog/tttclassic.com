@@ -5,7 +5,7 @@
 | CVar | Default | Description |
 | --- | --- | --- |
 | **ttt_minimum_players** | 4 | Minimum connected players required before a round will start. |
-| **ttt_waiting_enabled** | 1 | When below **ttt_minimum_players**, enter a "waiting for players" phase (players can freely fight and auto-respawn) instead of just idling until enough players join. |
+| **ttt_waiting_enabled** | 1 | When below **ttt_minimum_players**, enter a "waiting for players" phase (players can freely fight and auto-respawn) instead of just idling until enough players join. A one player server (**maxplayers 1**) always stays in this phase as free roam, unless **ttt_minimum_players** is 1. |
 | **ttt_waiting_respawn_time** | 5 | Seconds after dying before a player automatically respawns during the waiting phase. |
 | **ttt_waiting_item_respawn_time** | 30 | Seconds between checks that respawn a weapon spawner's item during the waiting phase, if it was picked up. |
 | **ttt_waiting_grace_time** | 20 | Once **ttt_minimum_players** is reached, extra seconds to keep waiting before the first round actually starts. |
