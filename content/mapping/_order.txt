@@ -64,6 +64,7 @@ point_teleport
 ttt_force_drop
 ttt_ignite
 ttt_script
+map-scripts
 point_hurt
 point_push
 func_object_clip

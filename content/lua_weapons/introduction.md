@@ -6,7 +6,7 @@ A script can make:
 
 - A **weapon**: something a player holds, such as a gun, a grenade or a tool.
 - **Equipment**: something a player buys and then has, such as body armor.
-- **Part of a map**: a puzzle, a trap or anything else that a mapper triggers with the map's own entities. See "Map Scripts".
+- **Part of a map**: a puzzle, a trap or anything else that a mapper triggers with the map's own entities. See Map Scripts in the [TTT Classic Mapping](mapping.html#map-scripts) guide.
 
 All of them can fire bullets, throw projectiles, place items in the world, change players, and react to what happens in the game.
 

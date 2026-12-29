@@ -1,6 +1,6 @@
 # ttt_script
 
-A point entity that runs a function of a Lua script each time it is triggered. Use it for puzzles, traps and other logic that would take many entities. The script is a file in scripts/maps/ that you ship with the map. How to write one, with an example, is under "Map Scripts" in the [Lua guide](lua_weapons.html).
+A point entity that runs a function of a Lua script each time it is triggered. Use it for puzzles, traps and other logic that would take many entities. The script is a file in scripts/maps/ that you ship with the map. How to write one, with an example, is in the Map Scripts section.
 
 | Property | Default | Description |
 | --- | --- | --- |

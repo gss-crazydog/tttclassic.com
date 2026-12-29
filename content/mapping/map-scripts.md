@@ -1,6 +1,6 @@
 # Map Scripts
 
-A map can have scripts of its own. The mapper puts a `ttt_script` entity in the map, and it runs a function of the script each time something in the map triggers it.
+A map can have scripts of its own. The mapper puts a `ttt_script` entity in the map, and it runs a function of the script each time something in the map triggers it. Scripts are written in Lua, with the functions of the [TTT Classic Lua Weapons](lua_weapons.html) guide.
 
 1. Write `scripts/maps/<name>.lua`. Use lowercase letters, digits, `_` and `-` in the name, up to 40 characters.
 2. Add a `ttt_script` to the map. Set **Script** to that name and **Function** to the function to run, `main` when empty.
@@ -34,10 +34,10 @@ The file runs once, when the map loads, and returns a table with these parts. Al
 
 | Part | Description |
 |------|-------------|
-| `precache` | The models and sounds it uses, as for a weapon. |
+| `precache` | The models and sounds it uses, as for a weapon (see [The Definition](lua_weapons.html#the-definition)). |
 | `functions` | What `ttt_script` entities can run. Several entities can run functions of the same script, and they share its variables. |
-| `events` | See "Game Events". |
-| `filters` | See "Filters". |
+| `events` | See [Game Events](lua_weapons.html#game-events). |
+| `filters` | See [Filters](lua_weapons.html#filters). |
 
 Each function gets a table with these values:
 
@@ -49,7 +49,7 @@ Each function gets a table with these values:
 | `use_type` | `"toggle"`, `"on"`, `"off"` or `"set"`. |
 | `value` | The number sent along with `"set"`, for example how far a `momentary_rot_button` has turned. |
 
-Map scripts run on the server alone. They can use everything in "Server Functions", and:
+Map scripts run on the server alone. They can use everything in [Server Functions](lua_weapons.html#server-functions), and:
 
 | Function | Description |
 |----------|-------------|

@@ -7,7 +7,6 @@ hooks
 game-events
 filters
 equipment
-map-scripts
 the-weapon
 functions-for-both-sides
 server-functions
